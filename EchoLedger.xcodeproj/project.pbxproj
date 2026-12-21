@@ -96,8 +96,6 @@
 		681CA8672F62CB7F002E1EF7 /* GetTransactionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 681CA8662F62CB7F002E1EF7 /* GetTransactionTests.swift */; };
 		681CA8692F62CBA5002E1EF7 /* GetTransactionsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 681CA8682F62CBA5002E1EF7 /* GetTransactionsTests.swift */; };
 		681CA86B2F62CBC9002E1EF7 /* DeleteTransactionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 681CA86A2F62CBC9002E1EF7 /* DeleteTransactionTests.swift */; };
-		681F3401301C916E00C31BF6 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 681F3400301C916E00C31BF6 /* GoogleService-Info.plist */; };
-		681F3402301C916E00C31BF6 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 681F3400301C916E00C31BF6 /* GoogleService-Info.plist */; };
 		681F340C301C9F0700C31BF6 /* AccountDeleteModeUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 681F3405301C9F0700C31BF6 /* AccountDeleteModeUITests.swift */; };
 		681F340D301C9F0700C31BF6 /* AuthUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 681F3406301C9F0700C31BF6 /* AuthUITests.swift */; };
 		681F340E301C9F0700C31BF6 /* SignOutSignInUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 681F3408301C9F0700C31BF6 /* SignOutSignInUITests.swift */; };
@@ -155,6 +153,11 @@
 		682C6C5F2FBF54ED00AE9F62 /* DashboardViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 682C6C5E2FBF54ED00AE9F62 /* DashboardViewModel.swift */; };
 		682E0A8C2FEE868800356179 /* Color+Echo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 682E0A8B2FEE868800356179 /* Color+Echo.swift */; };
 		682E0A8D2FEE868800356179 /* Color+Echo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 682E0A8B2FEE868800356179 /* Color+Echo.swift */; };
+		682F7BE030D93B2B004EADC8 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 682F7BDF30D93B2B004EADC8 /* GoogleService-Info.plist */; };
+		682F7BE130D93B2B004EADC8 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 682F7BDF30D93B2B004EADC8 /* GoogleService-Info.plist */; };
+		682F7BE230D93B2B004EADC8 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 682F7BDF30D93B2B004EADC8 /* GoogleService-Info.plist */; };
+		682F7BE330D93B2B004EADC8 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 682F7BDF30D93B2B004EADC8 /* GoogleService-Info.plist */; };
+		682F7BE430D93B2B004EADC8 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 682F7BDF30D93B2B004EADC8 /* GoogleService-Info.plist */; };
 		683133A52F61736A004AA5E4 /* TransactionCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 683133A42F61736A004AA5E4 /* TransactionCategory.swift */; };
 		683133A72F617913004AA5E4 /* GetTransaction.swift in Sources */ = {isa = PBXBuildFile; fileRef = 683133A62F617913004AA5E4 /* GetTransaction.swift */; };
 		683133A92F617951004AA5E4 /* GetTransactionsByCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 683133A82F617951004AA5E4 /* GetTransactionsByCategory.swift */; };
@@ -656,7 +659,6 @@
 		681CA8662F62CB7F002E1EF7 /* GetTransactionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetTransactionTests.swift; sourceTree = "<group>"; };
 		681CA8682F62CBA5002E1EF7 /* GetTransactionsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetTransactionsTests.swift; sourceTree = "<group>"; };
 		681CA86A2F62CBC9002E1EF7 /* DeleteTransactionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeleteTransactionTests.swift; sourceTree = "<group>"; };
-		681F3400301C916E00C31BF6 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		681F3405301C9F0700C31BF6 /* AccountDeleteModeUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountDeleteModeUITests.swift; sourceTree = "<group>"; };
 		681F3406301C9F0700C31BF6 /* AuthUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthUITests.swift; sourceTree = "<group>"; };
 		681F3407301C9F0700C31BF6 /* EchoLedgerCloudUlTests.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; path = EchoLedgerCloudUlTests.xctestplan; sourceTree = "<group>"; };
@@ -709,6 +711,7 @@
 		682C6C5C2FBF394F00AE9F62 /* TransactionRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransactionRowView.swift; sourceTree = "<group>"; };
 		682C6C5E2FBF54ED00AE9F62 /* DashboardViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardViewModel.swift; sourceTree = "<group>"; };
 		682E0A8B2FEE868800356179 /* Color+Echo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color+Echo.swift"; sourceTree = "<group>"; };
+		682F7BDF30D93B2B004EADC8 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		683133A42F61736A004AA5E4 /* TransactionCategory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransactionCategory.swift; sourceTree = "<group>"; };
 		683133A62F617913004AA5E4 /* GetTransaction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetTransaction.swift; sourceTree = "<group>"; };
 		683133A82F617951004AA5E4 /* GetTransactionsByCategory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetTransactionsByCategory.swift; sourceTree = "<group>"; };
@@ -1555,7 +1558,7 @@
 				685A1EA52F5ACF700009B885 /* Resources */,
 				684497122F7537F600337F74 /* PreviewContent */,
 				6813E8172F6D535F00344774 /* Info.plist */,
-				681F3400301C916E00C31BF6 /* GoogleService-Info.plist */,
+				682F7BDF30D93B2B004EADC8 /* GoogleService-Info.plist */,
 			);
 			path = EchoLedger;
 			sourceTree = "<group>";
@@ -2161,6 +2164,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				682F7BE130D93B2B004EADC8 /* GoogleService-Info.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2169,9 +2173,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				683821772FC8432000CA6761 /* Assets.xcassets in Resources */,
+				682F7BE230D93B2B004EADC8 /* GoogleService-Info.plist in Resources */,
 				683E5EEC30373ADA0074581A /* Version.xcconfig in Resources */,
 				683821782FC8432000CA6761 /* Localizable.xcstrings in Resources */,
-				681F3401301C916E00C31BF6 /* GoogleService-Info.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2180,6 +2184,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				681F3411301C9F0700C31BF6 /* EchoLedgerCloudUlTests.xctestplan in Resources */,
+				682F7BE430D93B2B004EADC8 /* GoogleService-Info.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2188,9 +2193,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				685A1EB72F5ACF700009B885 /* Assets.xcassets in Resources */,
+				682F7BE330D93B2B004EADC8 /* GoogleService-Info.plist in Resources */,
 				683E5EEB30373ADA0074581A /* Version.xcconfig in Resources */,
 				685A1EB82F5ACF700009B885 /* Localizable.xcstrings in Resources */,
-				681F3402301C916E00C31BF6 /* GoogleService-Info.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2198,6 +2203,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				682F7BE030D93B2B004EADC8 /* GoogleService-Info.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2799,7 +2805,7 @@
 				DEVELOPMENT_TEAM = A9J8B8CPN4;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.juliencotte.echoLedgerApp.tests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jcotte.echoLedger.tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -2820,7 +2826,7 @@
 				DEVELOPMENT_TEAM = A9J8B8CPN4;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.juliencotte.echoLedgerApp.tests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jcotte.echoLedger.tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -2856,7 +2862,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.juliencotte.echoLedgerApp.cloud;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jcotte.echoLedger.cloud;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG CLOUD_TARGET";
@@ -2893,7 +2899,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.juliencotte.echoLedgerApp.cloud;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jcotte.echoLedger.cloud;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = CLOUD_TARGET;
@@ -2914,7 +2920,7 @@
 				DEVELOPMENT_TEAM = A9J8B8CPN4;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.juliencotte.echoLedgerApp.cloudUITests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jcotte.echoLedger.cloudUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -2934,7 +2940,7 @@
 				DEVELOPMENT_TEAM = A9J8B8CPN4;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.juliencotte.echoLedgerApp.cloudUITests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jcotte.echoLedger.cloudUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -3092,7 +3098,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.juliencotte.echoLedgerApp;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jcotte.echoLedger;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -3128,7 +3134,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.juliencotte.echoLedgerApp;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jcotte.echoLedger;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -3150,7 +3156,7 @@
 				DEVELOPMENT_TEAM = A9J8B8CPN4;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.juliencotte.echoLedgerApp.e2eTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jcotte.echoLedger.e2eTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -3171,7 +3177,7 @@
 				DEVELOPMENT_TEAM = A9J8B8CPN4;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.juliencotte.echoLedgerApp.e2eTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jcotte.echoLedger.e2eTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
