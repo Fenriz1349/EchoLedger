@@ -1,6 +1,6 @@
 //
 //  FirestoreLifecycleE2ETests.swift
-//  EchoLedgerE2ETests.
+//  EchoLedgerE2ETests
 //
 //  Created by Julien Cotte on 19/07/2026.
 //

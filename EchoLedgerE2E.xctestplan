@@ -16,7 +16,7 @@
       "target" : {
         "containerPath" : "container:EchoLedger.xcodeproj",
         "identifier" : "68617AB4300A8488007C5731",
-        "name" : "EchoLedgerE2ETests."
+        "name" : "EchoLedgerE2ETests"
       }
     }
   ],

@@ -52,8 +52,8 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "68617AB4300A8488007C5731"
-               BuildableName = "EchoLedgerE2ETests..xctest"
-               BlueprintName = "EchoLedgerE2ETests."
+               BuildableName = "EchoLedgerE2ETests.xctest"
+               BlueprintName = "EchoLedgerE2ETests"
                ReferencedContainer = "container:EchoLedger.xcodeproj">
             </BuildableReference>
          </TestableReference>

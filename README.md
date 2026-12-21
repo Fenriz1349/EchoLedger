@@ -228,7 +228,7 @@ The test suite follows a pyramid, split across three targets:
 | Unit | `EchoLedgerTests` | Each UseCase tested in isolation against in-memory doubles (`AccountDouble`, `TransactionDouble`, `InstitutionDouble`, ...) — no SwiftData, no Firebase |
 | Integration | `EchoLedgerTests/Integration` | Several real UseCases chained together against shared in-memory doubles (e.g. add an account, add a transaction, verify the balance) — validates that UseCases compose correctly |
 | Snapshot | `EchoLedgerTests/SnapshotsTests` | Hand-rolled snapshot testing (no third-party dependency) — renders key screens to a `UIImage` and compares against a stored reference, in light/dark mode and at the smallest/largest Dynamic Type sizes |
-| End-to-end | `EchoLedgerE2ETests.` | Real Firebase Auth + Firestore, run exclusively against the **local emulator suite** (`firebase.json`) — zero risk of touching production data. Covers sign-up/sign-in, anonymous-to-permanent account linking, and a full CRUD lifecycle (institution → account → transaction) |
+| End-to-end | `EchoLedgerE2ETests` | Real Firebase Auth + Firestore, run exclusively against the **local emulator suite** (`firebase.json`) — zero risk of touching production data. Covers sign-up/sign-in, anonymous-to-permanent account linking, and a full CRUD lifecycle (institution → account → transaction) |
 
 Run unit, integration, and snapshot tests with the standard `EchoLedgerCloud` scheme (⌘U). E2E tests require the Firebase emulators running locally (`firebase emulators:start`) and use a dedicated, non-default test plan so they never run accidentally alongside the regular suite.
 
@@ -395,7 +395,7 @@ EchoLedgerTests/
 ├── Integration/          (chained real UseCases against shared doubles)
 └── SnapshotsTests/        (hand-rolled snapshot testing, see SnapshotTestCase.swift)
 
-EchoLedgerE2ETests./     (real Firebase Auth + Firestore, emulator-only)
+EchoLedgerE2ETests/      (real Firebase Auth + Firestore, emulator-only)
 ├── AuthE2ETests.swift
 └── FirestoreLifecycleE2ETests.swift
 ```
