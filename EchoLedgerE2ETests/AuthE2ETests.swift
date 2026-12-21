@@ -1,6 +1,6 @@
 //
 //  AuthE2ETests.swift
-//  EchoLedgerE2ETests.
+//  EchoLedgerE2ETests
 //
 //  Created by Julien Cotte on 17/07/2026.
 //
