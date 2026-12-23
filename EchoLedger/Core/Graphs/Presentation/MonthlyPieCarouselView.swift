@@ -36,12 +36,12 @@ struct MonthlyPieCarouselView: View {
             let current = months[currentIndex]
 
             if !current.expenses.isEmpty {
-                ExpensePieChartView(data: current.expenses)
+                CategoryPieChartView(title: "Dépenses par catégorie", data: current.expenses)
                     .id(current.month)
             }
 
             if !current.income.isEmpty {
-                IncomePieChartView(data: current.income)
+                CategoryPieChartView(title: "Revenus par catégorie", data: current.income)
                     .id(current.month)
             }
 
