@@ -141,6 +141,8 @@
 		6829B6A830DBCE65008905D8 /* CategoryPieChartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6829B6A630DBCE65008905D8 /* CategoryPieChartView.swift */; };
 		6829B6AA30DBCE89008905D8 /* StaggeredRevealAnimator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6829B6A930DBCE89008905D8 /* StaggeredRevealAnimator.swift */; };
 		6829B6AB30DBCE89008905D8 /* StaggeredRevealAnimator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6829B6A930DBCE89008905D8 /* StaggeredRevealAnimator.swift */; };
+		6829B6AE30DBD268008905D8 /* StaggeredRevealAnimatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6829B6AD30DBD268008905D8 /* StaggeredRevealAnimatorTests.swift */; };
+		6829B6B030DBD73D008905D8 /* GraphsViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6829B6AF30DBD73D008905D8 /* GraphsViewModelTests.swift */; };
 		682B0AA32FC96DEF00BFB539 /* AccountDisplayItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 682B0AA22FC96DEF00BFB539 /* AccountDisplayItem.swift */; };
 		682B0AA42FC96DEF00BFB539 /* AccountDisplayItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 682B0AA22FC96DEF00BFB539 /* AccountDisplayItem.swift */; };
 		682B0AA62FC96E3100BFB539 /* GetAccountsWithInstitution.swift in Sources */ = {isa = PBXBuildFile; fileRef = 682B0AA52FC96E3100BFB539 /* GetAccountsWithInstitution.swift */; };
@@ -697,6 +699,8 @@
 		6825B7182FE9559B003170FC /* GetChartDataTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetChartDataTests.swift; sourceTree = "<group>"; };
 		6829B6A630DBCE65008905D8 /* CategoryPieChartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryPieChartView.swift; sourceTree = "<group>"; };
 		6829B6A930DBCE89008905D8 /* StaggeredRevealAnimator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StaggeredRevealAnimator.swift; sourceTree = "<group>"; };
+		6829B6AD30DBD268008905D8 /* StaggeredRevealAnimatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StaggeredRevealAnimatorTests.swift; sourceTree = "<group>"; };
+		6829B6AF30DBD73D008905D8 /* GraphsViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GraphsViewModelTests.swift; sourceTree = "<group>"; };
 		682B0AA22FC96DEF00BFB539 /* AccountDisplayItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountDisplayItem.swift; sourceTree = "<group>"; };
 		682B0AA52FC96E3100BFB539 /* GetAccountsWithInstitution.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetAccountsWithInstitution.swift; sourceTree = "<group>"; };
 		682B0AA82FC9790500BFB539 /* DeleteAccount.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeleteAccount.swift; sourceTree = "<group>"; };
@@ -1211,6 +1215,7 @@
 		6825B6F02FE93228003170FC /* Core */ = {
 			isa = PBXGroup;
 			children = (
+				6829B6AC30DBD257008905D8 /* Animations */,
 				6825B7142FE954C6003170FC /* Graphs */,
 				6825B7072FE95100003170FC /* LifecycleRules */,
 				68592133301A2E6100719DF3 /* DeletedEntities */,
@@ -1256,6 +1261,7 @@
 			isa = PBXGroup;
 			children = (
 				6825B7152FE95521003170FC /* ChartDataCalculatorTests.swift */,
+				6829B6AF30DBD73D008905D8 /* GraphsViewModelTests.swift */,
 				6825B7172FE95585003170FC /* UseCases */,
 			);
 			path = Graphs;
@@ -1267,6 +1273,14 @@
 				6825B7182FE9559B003170FC /* GetChartDataTests.swift */,
 			);
 			path = UseCases;
+			sourceTree = "<group>";
+		};
+		6829B6AC30DBD257008905D8 /* Animations */ = {
+			isa = PBXGroup;
+			children = (
+				6829B6AD30DBD268008905D8 /* StaggeredRevealAnimatorTests.swift */,
+			);
+			path = Animations;
 			sourceTree = "<group>";
 		};
 		682C6C4F2FBF301700AE9F62 /* Graphs */ = {
@@ -2240,8 +2254,10 @@
 				6825B6F92FE949E2003170FC /* UnarchiveAccountTests.swift in Sources */,
 				68617AAC300A60DB007C5731 /* TransferBetweenAccountsIntegrationTests.swift in Sources */,
 				68617AAA300A6012007C5731 /* TransactionBalanceIntegrationTests.swift in Sources */,
+				6829B6AE30DBD268008905D8 /* StaggeredRevealAnimatorTests.swift in Sources */,
 				6825B7132FE95165003170FC /* DeleteUserRuleTests.swift in Sources */,
 				6813E82C2F6D968E00344774 /* UpdateAccountTests.swift in Sources */,
+				6829B6B030DBD73D008905D8 /* GraphsViewModelTests.swift in Sources */,
 				6813E8282F6D965500344774 /* GetAccountsTests.swift in Sources */,
 				6813E8072F6D3C4B00344774 /* GetInstitutionTests.swift in Sources */,
 				6825B6F72FE949D5003170FC /* DeleteAccountTests.swift in Sources */,
