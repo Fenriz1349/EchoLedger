@@ -81,14 +81,20 @@ struct AccountDetailView: View {
                 // MARK: Charts
                 if !viewModel.graphsViewModel.expenseTotals.isEmpty {
                     Section {
-                        ExpensePieChartView(data: viewModel.graphsViewModel.expenseTotals)
+                        CategoryPieChartView(
+                            title: "Dépenses par catégorie",
+                            data: viewModel.graphsViewModel.expenseTotals
+                        )
                     }
                     .listRowBackground(Color.echoCard)
                 }
 
                 if !viewModel.graphsViewModel.incomeTotals.isEmpty {
                     Section {
-                        IncomePieChartView(data: viewModel.graphsViewModel.incomeTotals)
+                        CategoryPieChartView(
+                            title: "Revenus par catégorie",
+                            data: viewModel.graphsViewModel.incomeTotals
+                        )
                     }
                     .listRowBackground(Color.echoCard)
                 }

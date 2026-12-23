@@ -27,7 +27,6 @@ final class GraphsViewModel {
     // MARK: State
 
     var totalBalance: Double = 0
-    var accountBalances: [AccountBalance] = []
     var expenseTotals: [CategorySlice] = []
     var incomeTotals: [CategorySlice] = []
     var monthlyFlows: [MonthlyFlow] = []
@@ -67,7 +66,6 @@ final class GraphsViewModel {
     func load(scope: ChartScope = .global) async throws {
         let bundle = try await getChartData.execute(scope: scope)
         totalBalance = bundle.totalBalance
-        accountBalances = bundle.accountBalances
         expenseTotals = bundle.expenseTotals
         incomeTotals = bundle.incomeTotals
         monthlyFlows = bundle.monthlyFlows

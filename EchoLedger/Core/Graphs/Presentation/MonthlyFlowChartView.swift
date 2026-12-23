@@ -15,9 +15,16 @@ struct MonthlyFlowChartView: View {
 
     let data: [MonthlyFlow]
 
-    @State private var animator = BarChartAnimator()
+    @State private var animator = StaggeredRevealAnimator()
+
+    private let revealDelay = 0.1
+    private let revealAnimation = Animation.easeOut(duration: 0.8)
 
     var body: some View {
+        // Must be read here, not inside the Chart closure: the closure is not tracked, so the chart
+        // would stay frozen on its initial values while the animator updates.
+        let visibleItems = animator.visibleCount
+
         VStack(alignment: .leading, spacing: 8) {
             Text("Revenus & dépenses par mois")
                 .font(.headline)
@@ -27,7 +34,7 @@ struct MonthlyFlowChartView: View {
                     x: .value("Mois", flow.month, unit: .month),
                     y: .value(
                         "Montant",
-                        index < animator.visibleItems ? flow.income : 0
+                        index < visibleItems ? flow.income : 0
                     )
                 )
                 .foregroundStyle(by: .value("Série", "Revenus"))
@@ -37,7 +44,7 @@ struct MonthlyFlowChartView: View {
                     x: .value("Mois", flow.month, unit: .month),
                     y: .value(
                         "Montant",
-                        index < animator.visibleItems ? flow.expense : 0
+                        index < visibleItems ? flow.expense : 0
                     )
                 )
                 .foregroundStyle(by: .value("Série", "Dépenses"))
@@ -59,11 +66,15 @@ struct MonthlyFlowChartView: View {
             .frame(height: 240)
             .modifier(
                 VisibilityObserver {
-                    animator.start(for: data.count)
+                    animator.start(for: data.count, delay: revealDelay, animation: revealAnimation)
                 }
             )
         }
         .padding(.vertical, 4)
+        .onChange(of: data) { _, newData in
+            guard animator.hasStarted else { return }
+            animator.start(for: newData.count, delay: revealDelay, animation: revealAnimation)
+        }
     }
 }
 

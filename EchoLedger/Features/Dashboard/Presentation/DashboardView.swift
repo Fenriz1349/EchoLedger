@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-/// Displays the main dashboard: total balance, per-account breakdown, and expense/income charts.
+/// Displays the main dashboard: total balance, monthly flow chart, and expense/income charts.
 struct DashboardView: View {
 
     let coordinator: AppCoordinator
@@ -58,7 +58,8 @@ struct DashboardView: View {
                     // MARK: Expense chart
                     if !coordinator.dashboardViewModel.graphsViewModel.expenseTotals.isEmpty {
                         Section {
-                            ExpensePieChartView(
+                            CategoryPieChartView(
+                                title: "Dépenses par catégorie",
                                 data: coordinator.dashboardViewModel.graphsViewModel.expenseTotals
                             )
                             .id(coordinator.dashboardViewModel.graphsViewModel.expenseTotals.count)
@@ -69,7 +70,8 @@ struct DashboardView: View {
                     // MARK: Income chart
                     if !coordinator.dashboardViewModel.graphsViewModel.incomeTotals.isEmpty {
                         Section {
-                            IncomePieChartView(
+                            CategoryPieChartView(
+                                title: "Revenus par catégorie",
                                 data: coordinator.dashboardViewModel.graphsViewModel.incomeTotals
                             )
                             .id(coordinator.dashboardViewModel.graphsViewModel.incomeTotals.count)

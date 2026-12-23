@@ -221,16 +221,15 @@ Accounts are never hard-deleted (archived instead).
 
 ## Testing
 
-The test suite follows a pyramid, split across three targets:
+The test suite follows a pyramid, split across three levels:
 
 | Level | Target | Approach |
 |---|---|---|
 | Unit | `EchoLedgerTests` | Each UseCase tested in isolation against in-memory doubles (`AccountDouble`, `TransactionDouble`, `InstitutionDouble`, ...) — no SwiftData, no Firebase |
 | Integration | `EchoLedgerTests/Integration` | Several real UseCases chained together against shared in-memory doubles (e.g. add an account, add a transaction, verify the balance) — validates that UseCases compose correctly |
-| Snapshot | `EchoLedgerTests/SnapshotsTests` | Hand-rolled snapshot testing (no third-party dependency) — renders key screens to a `UIImage` and compares against a stored reference, in light/dark mode and at the smallest/largest Dynamic Type sizes |
-| End-to-end | `EchoLedgerE2ETests.` | Real Firebase Auth + Firestore, run exclusively against the **local emulator suite** (`firebase.json`) — zero risk of touching production data. Covers sign-up/sign-in, anonymous-to-permanent account linking, and a full CRUD lifecycle (institution → account → transaction) |
+| End-to-end | `EchoLedgerE2ETests` | Real Firebase Auth + Firestore, run exclusively against the **local emulator suite** (`firebase.json`) — zero risk of touching production data. Covers sign-up/sign-in, anonymous-to-permanent account linking, and a full CRUD lifecycle (institution → account → transaction) |
 
-Run unit, integration, and snapshot tests with the standard `EchoLedgerCloud` scheme (⌘U). E2E tests require the Firebase emulators running locally (`firebase emulators:start`) and use a dedicated, non-default test plan so they never run accidentally alongside the regular suite.
+Run unit and integration tests with the standard `EchoLedgerCloud` scheme (⌘U). E2E tests require the Firebase emulators running locally (`firebase emulators:start`) and use a dedicated, non-default test plan so they never run accidentally alongside the regular suite.
 
 ---
 
@@ -274,8 +273,8 @@ EchoLedger/
 │   │   └── Presentation/
 │   ├── Graphs/                 (pure chart math + presentation)
 │   │   ├── Domain/ChartDataCalculator.swift, ChartModels.swift, UseCases/GetChartData.swift
-│   │   └── Presentation/GraphsViewModel.swift, ExpensePieChartView.swift, MonthlyFlowChartView.swift, ...
-│   ├── Animations/              (SuccessCheckmarkView, chart animators, list row transitions)
+│   │   └── Presentation/GraphsViewModel.swift, CategoryPieChartView.swift, MonthlyFlowChartView.swift, ...
+│   ├── Animations/              (SuccessCheckmarkView, StaggeredRevealAnimator, VisibilityObserver, list row transitions)
 │   ├── Branding/                (AppLogoView, AppHeaderView, Color+Echo, shared styles)
 │   ├── Controls/                (SegmentedToggle)
 │   ├── Extensions/              (Array, Calendar, Color, Double, String, View)
@@ -392,10 +391,9 @@ EchoLedger/
 EchoLedgerTests/
 ├── Features/            (unit tests, mirrors EchoLedger/Features/)
 ├── Core/                 (unit tests for CascadeRules, Document, Graphs)
-├── Integration/          (chained real UseCases against shared doubles)
-└── SnapshotsTests/        (hand-rolled snapshot testing, see SnapshotTestCase.swift)
+└── Integration/          (chained real UseCases against shared doubles)
 
-EchoLedgerE2ETests./     (real Firebase Auth + Firestore, emulator-only)
+EchoLedgerE2ETests/      (real Firebase Auth + Firestore, emulator-only)
 ├── AuthE2ETests.swift
 └── FirestoreLifecycleE2ETests.swift
 ```
