@@ -21,12 +21,16 @@ struct ExpensePieChartView: View {
     }
 
     var body: some View {
+        // Must be read here, not inside the Chart closure: the closure is not tracked, so the chart
+        // would stay frozen on its initial values while the animator updates.
+        let progress = animator.progress
+
         VStack(alignment: .leading, spacing: 8) {
             Text("Dépenses par catégorie")
                 .font(.headline)
 
             Chart(Array(data.enumerated()), id: \.element.id) { index, item in
-                let value = item.total * animator.progress[safe: index, default: 0]
+                let value = item.total * progress[safe: index, default: 0]
 
                 SectorMark(
                     angle: .value("Montant", value),

@@ -18,6 +18,10 @@ struct MonthlyFlowChartView: View {
     @State private var animator = BarChartAnimator()
 
     var body: some View {
+        // Must be read here, not inside the Chart closure: the closure is not tracked, so the chart
+        // would stay frozen on its initial values while the animator updates.
+        let visibleItems = animator.visibleItems
+
         VStack(alignment: .leading, spacing: 8) {
             Text("Revenus & dépenses par mois")
                 .font(.headline)
@@ -27,7 +31,7 @@ struct MonthlyFlowChartView: View {
                     x: .value("Mois", flow.month, unit: .month),
                     y: .value(
                         "Montant",
-                        index < animator.visibleItems ? flow.income : 0
+                        index < visibleItems ? flow.income : 0
                     )
                 )
                 .foregroundStyle(by: .value("Série", "Revenus"))
@@ -37,7 +41,7 @@ struct MonthlyFlowChartView: View {
                     x: .value("Mois", flow.month, unit: .month),
                     y: .value(
                         "Montant",
-                        index < animator.visibleItems ? flow.expense : 0
+                        index < visibleItems ? flow.expense : 0
                     )
                 )
                 .foregroundStyle(by: .value("Série", "Dépenses"))
