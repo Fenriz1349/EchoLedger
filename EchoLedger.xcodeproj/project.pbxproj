@@ -137,6 +137,10 @@
 		6825B7132FE95165003170FC /* DeleteUserRuleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6825B7122FE95165003170FC /* DeleteUserRuleTests.swift */; };
 		6825B7162FE95521003170FC /* ChartDataCalculatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6825B7152FE95521003170FC /* ChartDataCalculatorTests.swift */; };
 		6825B7192FE9559B003170FC /* GetChartDataTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6825B7182FE9559B003170FC /* GetChartDataTests.swift */; };
+		6829B6A730DBCE65008905D8 /* CategoryPieChartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6829B6A630DBCE65008905D8 /* CategoryPieChartView.swift */; };
+		6829B6A830DBCE65008905D8 /* CategoryPieChartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6829B6A630DBCE65008905D8 /* CategoryPieChartView.swift */; };
+		6829B6AA30DBCE89008905D8 /* StaggeredRevealAnimator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6829B6A930DBCE89008905D8 /* StaggeredRevealAnimator.swift */; };
+		6829B6AB30DBCE89008905D8 /* StaggeredRevealAnimator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6829B6A930DBCE89008905D8 /* StaggeredRevealAnimator.swift */; };
 		682B0AA32FC96DEF00BFB539 /* AccountDisplayItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 682B0AA22FC96DEF00BFB539 /* AccountDisplayItem.swift */; };
 		682B0AA42FC96DEF00BFB539 /* AccountDisplayItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 682B0AA22FC96DEF00BFB539 /* AccountDisplayItem.swift */; };
 		682B0AA62FC96E3100BFB539 /* GetAccountsWithInstitution.swift in Sources */ = {isa = PBXBuildFile; fileRef = 682B0AA52FC96E3100BFB539 /* GetAccountsWithInstitution.swift */; };
@@ -699,6 +703,8 @@
 		6825B7122FE95165003170FC /* DeleteUserRuleTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeleteUserRuleTests.swift; sourceTree = "<group>"; };
 		6825B7152FE95521003170FC /* ChartDataCalculatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChartDataCalculatorTests.swift; sourceTree = "<group>"; };
 		6825B7182FE9559B003170FC /* GetChartDataTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetChartDataTests.swift; sourceTree = "<group>"; };
+		6829B6A630DBCE65008905D8 /* CategoryPieChartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryPieChartView.swift; sourceTree = "<group>"; };
+		6829B6A930DBCE89008905D8 /* StaggeredRevealAnimator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StaggeredRevealAnimator.swift; sourceTree = "<group>"; };
 		682B0AA22FC96DEF00BFB539 /* AccountDisplayItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountDisplayItem.swift; sourceTree = "<group>"; };
 		682B0AA52FC96E3100BFB539 /* GetAccountsWithInstitution.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetAccountsWithInstitution.swift; sourceTree = "<group>"; };
 		682B0AA82FC9790500BFB539 /* DeleteAccount.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeleteAccount.swift; sourceTree = "<group>"; };
@@ -1525,6 +1531,7 @@
 				6849E99D2FEBDECC0026A13E /* CascadeRowModifier.swift */,
 				6835BD742FED0F8100F1A372 /* AnimatedAmountView.swift */,
 				6835BD772FED183500F1A372 /* AccountRowBackground.swift */,
+				6829B6A930DBCE89008905D8 /* StaggeredRevealAnimator.swift */,
 				6835BD7A2FED1D8E00F1A372 /* BarChartAnimator.swift */,
 				6835BD7D2FED276900F1A372 /* PieChartAnimator.swift */,
 				68BE53E7300E3BDE00FA5DEE /* SuccessCheckmarkView.swift */,
@@ -1951,6 +1958,7 @@
 			isa = PBXGroup;
 			children = (
 				687DD6782FDD440500B281FF /* GraphsViewModel.swift */,
+				6829B6A630DBCE65008905D8 /* CategoryPieChartView.swift */,
 				682C6C502FBF301F00AE9F62 /* ExpensePieChartView.swift */,
 				682C6C522FBF302900AE9F62 /* IncomePieChartView.swift */,
 				68C811732FDC4D390077D42B /* MonthlyFlowChartView.swift */,
@@ -2321,6 +2329,7 @@
 				683820F52FC8432000CA6761 /* AccountSheet.swift in Sources */,
 				683820F62FC8432000CA6761 /* ResetPassword.swift in Sources */,
 				682E0A8D2FEE868800356179 /* Color+Echo.swift in Sources */,
+				6829B6AB30DBCE89008905D8 /* StaggeredRevealAnimator.swift in Sources */,
 				683820F72FC8432000CA6761 /* InstitutionError.swift in Sources */,
 				683821AC2FC86C5300CA6761 /* DocumentResult.swift in Sources */,
 				683821A82FC86BF700CA6761 /* AttachmentType.swift in Sources */,
@@ -2349,6 +2358,7 @@
 				68394C21301B92E2006A94BE /* UITesting.swift in Sources */,
 				683821082FC8432000CA6761 /* ExpireAnonymousSession.swift in Sources */,
 				681760AE2FE4F9F6005873D2 /* AppHeaderView.swift in Sources */,
+				6829B6A830DBCE65008905D8 /* CategoryPieChartView.swift in Sources */,
 				683821092FC8432000CA6761 /* TransactionRowView.swift in Sources */,
 				6838210A2FC8432000CA6761 /* AuthViewModel.swift in Sources */,
 				6838210B2FC8432000CA6761 /* AuthView.swift in Sources */,
@@ -2553,6 +2563,7 @@
 				682C6C5F2FBF54ED00AE9F62 /* DashboardViewModel.swift in Sources */,
 				681C55C92FE68C6A00339E87 /* DeleteInstitutionRule.swift in Sources */,
 				685A1EF92F5AEB0E0009B885 /* GetTransactions.swift in Sources */,
+				6829B6A730DBCE65008905D8 /* CategoryPieChartView.swift in Sources */,
 				6857E3D62F51B70300913E12 /* EchoLedgerApp.swift in Sources */,
 				683133AB2F617970004AA5E4 /* GetTransactionsByDateRange.swift in Sources */,
 				680F9CAC2F646F750014193B /* GetInstitution.swift in Sources */,
@@ -2687,6 +2698,7 @@
 				6835BD7B2FED1D8E00F1A372 /* BarChartAnimator.swift in Sources */,
 				685A1EAF2F5ACF700009B885 /* AccountCategory.swift in Sources */,
 				683C90952F88DE6100CE2A6D /* TransactionDetailView.swift in Sources */,
+				6829B6AA30DBCE89008905D8 /* StaggeredRevealAnimator.swift in Sources */,
 				683275F52F9B66F500DA5796 /* DeleteUserProfile.swift in Sources */,
 				685A1EB02F5ACF700009B885 /* AddInstitution.swift in Sources */,
 				683D5FE72FE441820049D07D /* OfflineView.swift in Sources */,

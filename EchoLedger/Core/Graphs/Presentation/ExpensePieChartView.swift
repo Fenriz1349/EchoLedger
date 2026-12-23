@@ -14,7 +14,7 @@ struct ExpensePieChartView: View {
 
     let data: [CategorySlice]
 
-    @State private var animator = PieChartAnimator()
+    @State private var animator = StaggeredRevealAnimator()
 
     private var total: Double {
         data.reduce(0) { $0 + $1.total }
@@ -23,17 +23,15 @@ struct ExpensePieChartView: View {
     var body: some View {
         // Must be read here, not inside the Chart closure: the closure is not tracked, so the chart
         // would stay frozen on its initial values while the animator updates.
-        let progress = animator.progress
+        let visibleCount = animator.visibleCount
 
         VStack(alignment: .leading, spacing: 8) {
             Text("Dépenses par catégorie")
                 .font(.headline)
 
             Chart(Array(data.enumerated()), id: \.element.id) { index, item in
-                let value = item.total * progress[safe: index, default: 0]
-
                 SectorMark(
-                    angle: .value("Montant", value),
+                    angle: .value("Montant", index < visibleCount ? item.total : 0),
                     innerRadius: .ratio(0.5),
                     angularInset: 1.5
                 )
