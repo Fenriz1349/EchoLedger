@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-/// Displays the main dashboard: total balance, per-account breakdown, and expense/income charts.
+/// Displays the main dashboard: total balance, monthly flow chart, and expense/income charts.
 struct DashboardView: View {
 
     let coordinator: AppCoordinator

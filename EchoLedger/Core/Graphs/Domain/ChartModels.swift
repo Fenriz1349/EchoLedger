@@ -8,14 +8,13 @@
 import Foundation
 
 /// Income and expense totals for a single month.
-/// Feeds the monthly bar chart (two bars per month); `net` is overlaid as a line.
+/// Feeds the monthly bar chart (two bars per month: income and expense).
 struct MonthlyFlow: Identifiable, Equatable {
     /// First day of the month this flow represents.
     let month: Date
     let income: Double
     let expense: Double
-    var net: Double { income - expense }
-    /// True if the month has any income or expense (used to skip the net line on empty months).
+    /// True if the month has any income or expense (used to hide the chart when the whole year is empty).
     var hasData: Bool { income > 0 || expense > 0 }
     var id: Date { month }
 }
@@ -29,7 +28,7 @@ struct CategorySlice: Identifiable, Equatable {
     var id: TransactionCategory { category }
 }
 
-/// An account paired with its computed balance. Feeds the per-account bar chart.
+/// An account paired with its computed balance. Summed to get the total balance.
 struct AccountBalance: Identifiable {
     let account: Account
     let balance: Double
