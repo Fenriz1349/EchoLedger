@@ -68,6 +68,10 @@ struct MonthlyFlowChartView: View {
             )
         }
         .padding(.vertical, 4)
+        .onChange(of: data) { _, newData in
+            guard animator.hasStarted else { return }
+            animator.start(for: newData.count)
+        }
     }
 }
 

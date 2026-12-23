@@ -9,7 +9,7 @@ import Foundation
 
 /// Income and expense totals for a single month.
 /// Feeds the monthly bar chart (two bars per month); `net` is overlaid as a line.
-struct MonthlyFlow: Identifiable {
+struct MonthlyFlow: Identifiable, Equatable {
     /// First day of the month this flow represents.
     let month: Date
     let income: Double
@@ -21,7 +21,7 @@ struct MonthlyFlow: Identifiable {
 }
 
 /// One slice of a category pie chart: a category, its total and its share of the whole.
-struct CategorySlice: Identifiable {
+struct CategorySlice: Identifiable, Equatable {
     let category: TransactionCategory
     let total: Double
     /// Share of the total, 0...100.

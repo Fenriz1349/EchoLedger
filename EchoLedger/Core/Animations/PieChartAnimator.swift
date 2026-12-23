@@ -14,6 +14,7 @@ final class PieChartAnimator {
 
     var progress: [Double] = []
 
+    private(set) var hasStarted = false
     private var task: Task<Void, Never>?
 
     /// Cancels any in-flight reveal and starts a new one, animating each slice's progress to 1.0 in sequence.
@@ -24,6 +25,7 @@ final class PieChartAnimator {
     func start(for count: Int, delay: Double = 0.12, animation: Animation = .easeOut(duration: 0.6)) {
         task?.cancel()
 
+        hasStarted = true
         progress = Array(repeating: 0, count: count)
 
         task = Task {
@@ -49,6 +51,7 @@ final class PieChartAnimator {
     func reset() {
         task?.cancel()
         task = nil
+        hasStarted = false
         progress = []
     }
 }
