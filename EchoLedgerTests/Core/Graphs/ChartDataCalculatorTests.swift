@@ -129,4 +129,23 @@ final class ChartDataCalculatorTests: XCTestCase {
         let result = ChartDataCalculator.monthlyPieBreakdown(transactions)
         XCTAssertEqual(result.count, 2)
     }
+
+    // MARK: MonthlyFlow.hasData
+    /// Verifies that a month with income reports data.
+    func test_hasData_withIncome_isTrue() {
+        let flow = MonthlyFlow(month: date(year: 2026, month: 1), income: 10, expense: 0)
+        XCTAssertTrue(flow.hasData)
+    }
+
+    /// Verifies that a month with expense reports data.
+    func test_hasData_withExpense_isTrue() {
+        let flow = MonthlyFlow(month: date(year: 2026, month: 1), income: 0, expense: 10)
+        XCTAssertTrue(flow.hasData)
+    }
+
+    /// Verifies that a month with neither income nor expense reports no data.
+    func test_hasData_withoutIncomeNorExpense_isFalse() {
+        let flow = MonthlyFlow(month: date(year: 2026, month: 1), income: 0, expense: 0)
+        XCTAssertFalse(flow.hasData)
+    }
 }

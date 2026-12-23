@@ -36,18 +36,34 @@ struct VisibilityObserver: ViewModifier {
             )
     }
 
-    /// Fires `onVisible` once the visible part of the frame reaches `requiredVisibleRatio` of its height.
-    /// Empty frames (not laid out yet) are ignored so the check runs again once the layout settles.
+    /// Fires `onVisible` once, as soon as the frame is considered visible.
     /// - Parameter frame: The view frame in global coordinates.
     private func checkVisibility(frame: CGRect) {
-        guard !hasTriggered, frame.height > 0 else { return }
+        guard !hasTriggered else { return }
 
-        let screenHeight = UIScreen.main.bounds.height
-        let visibleHeight = min(frame.maxY, screenHeight) - max(frame.minY, 0)
+        let isVisible = Self.isVisible(
+            frame: frame,
+            screenHeight: UIScreen.main.bounds.height,
+            requiredRatio: requiredVisibleRatio
+        )
 
-        if visibleHeight >= frame.height * requiredVisibleRatio {
+        if isVisible {
             hasTriggered = true
             onVisible()
         }
+    }
+
+    /// Tells whether enough of a frame is inside the screen.
+    /// Empty frames (not laid out yet) are never visible, so the check runs again once the layout settles.
+    /// - Parameters:
+    ///   - frame: The view frame in global coordinates.
+    ///   - screenHeight: Height of the screen, in points.
+    ///   - requiredRatio: Fraction of the frame height that must be inside the screen.
+    /// - Returns: True if the visible part reaches `requiredRatio` of the frame height.
+    static func isVisible(frame: CGRect, screenHeight: CGFloat, requiredRatio: CGFloat) -> Bool {
+        guard frame.height > 0 else { return false }
+
+        let visibleHeight = min(frame.maxY, screenHeight) - max(frame.minY, 0)
+        return visibleHeight >= frame.height * requiredRatio
     }
 }
