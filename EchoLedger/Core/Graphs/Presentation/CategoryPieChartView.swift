@@ -1,35 +1,38 @@
 //
-//  IncomePieChartView.swift
+//  CategoryPieChartView.swift
 //  EchoLedger
 //
-//  Created by Julien Cotte on 21/05/2026.
+//  Created by Julien Cotte on 23/12/2026.
 //
 
 import SwiftUI
 import Charts
 
-/// Pie chart showing income distribution by category, as a share of the total.
+/// Pie chart showing the distribution of expenses or income by category, as a share of the total.
 /// Slices ≥ 5% are labelled directly on the chart; the legend below lists every category.
-struct IncomePieChartView: View {
+struct CategoryPieChartView: View {
 
+    let title: LocalizedStringKey
     let data: [CategorySlice]
 
-    @State private var animator = PieChartAnimator()
+    @State private var animator = StaggeredRevealAnimator()
 
     private var total: Double {
         data.reduce(0) { $0 + $1.total }
     }
 
     var body: some View {
+        // Must be read here, not inside the Chart closure: the closure is not tracked, so the chart
+        // would stay frozen on its initial values while the animator updates.
+        let visibleCount = animator.visibleCount
+
         VStack(alignment: .leading, spacing: 8) {
-            Text("Revenus par catégorie")
+            Text(title)
                 .font(.headline)
 
             Chart(Array(data.enumerated()), id: \.element.id) { index, item in
-                let value = item.total * animator.progress[safe: index, default: 0]
-
                 SectorMark(
-                    angle: .value("Montant", value),
+                    angle: .value("Montant", index < visibleCount ? item.total : 0),
                     innerRadius: .ratio(0.5),
                     angularInset: 1.5
                 )
@@ -83,13 +86,29 @@ struct IncomePieChartView: View {
             }
         }
         .padding(.vertical, 4)
+        .onChange(of: data) { _, newData in
+            guard animator.hasStarted else { return }
+            animator.start(for: newData.count)
+        }
     }
 }
 
-#Preview {
+#Preview("Expenses") {
     List {
         Section {
-            IncomePieChartView(
+            CategoryPieChartView(
+                title: "Dépenses par catégorie",
+                data: ChartDataCalculator.categoryBreakdown(PreviewData.chartTransactions, isExpense: true)
+            )
+        }
+    }
+}
+
+#Preview("Income") {
+    List {
+        Section {
+            CategoryPieChartView(
+                title: "Revenus par catégorie",
                 data: ChartDataCalculator.categoryBreakdown(PreviewData.chartTransactions, isExpense: false)
             )
         }
