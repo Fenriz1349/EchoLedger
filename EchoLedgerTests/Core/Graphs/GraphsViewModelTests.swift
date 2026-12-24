@@ -18,6 +18,8 @@ final class GraphsViewModelTests: XCTestCase {
     private let userId = UUID()
     private let institutionId = UUID()
     private let accountId = UUID()
+    /// Mid-year day, so that the previous months always belong to the same year.
+    private let referenceDate = Calendar.current.date(from: DateComponents(year: 2026, month: 6, day: 15))!
 
     override func setUp() {
         super.setUp()
@@ -49,25 +51,25 @@ final class GraphsViewModelTests: XCTestCase {
         try await accountRepository.save(TestData.account(id: accountId, institutionId: institutionId))
     }
 
-    /// Saves an expense dated in a past month, so it shows up as its own month in the pie data.
+    /// Saves an expense dated in a month before the reference date, so it shows up as its own month in the pie data.
     /// - Parameters:
     ///   - amount: The expense amount.
-    ///   - monthsAgo: How many months before today the expense is dated.
+    ///   - monthsAgo: How many months before the reference date the expense is dated.
     private func seedExpense(amount: Double, monthsAgo: Int) async throws {
-        let date = Calendar.current.date(byAdding: .month, value: -monthsAgo, to: Date())!
+        let date = Calendar.current.date(byAdding: .month, value: -monthsAgo, to: referenceDate)!
         let transaction = Transaction(userId: userId, label: "T", date: date,
                                       totalAmount: amount, isExpense: true, category: .restaurant,
                                       splits: [TransactionSplit(accountId: accountId, amount: amount)])
         try await transactionRepository.save(transaction)
     }
 
-    /// Seeds one expense in each of the current month and the two before, then loads the view model.
+    /// Seeds one expense in each of the reference month and the two before, then loads the view model.
     private func loadThreeMonths() async throws {
         try await seedAccount()
         try await seedExpense(amount: 10, monthsAgo: 2)
         try await seedExpense(amount: 20, monthsAgo: 1)
         try await seedExpense(amount: 30, monthsAgo: 0)
-        try await viewModel.load()
+        try await viewModel.load(referenceDate: referenceDate)
     }
 
     // MARK: Initial state
@@ -85,7 +87,7 @@ final class GraphsViewModelTests: XCTestCase {
     /// Verifies that loading without transactions leaves the carousel on its first index.
     func test_load_noTransactions_keepsIndexAtZero() async throws {
         try await seedAccount()
-        try await viewModel.load()
+        try await viewModel.load(referenceDate: referenceDate)
         XCTAssertTrue(viewModel.monthlyPieData.isEmpty)
         XCTAssertEqual(viewModel.selectedPieIndex, 0)
     }
@@ -101,7 +103,7 @@ final class GraphsViewModelTests: XCTestCase {
     func test_load_setsTotalBalance() async throws {
         try await seedAccount()
         try await seedExpense(amount: 40, monthsAgo: 0)
-        try await viewModel.load()
+        try await viewModel.load(referenceDate: referenceDate)
         XCTAssertEqual(viewModel.totalBalance, -40)
     }
 
@@ -109,8 +111,14 @@ final class GraphsViewModelTests: XCTestCase {
     func test_load_calledAgain_reselectsMostRecentMonth() async throws {
         try await loadThreeMonths()
         viewModel.goToPreviousPie()
-        try await viewModel.load()
+        try await viewModel.load(referenceDate: referenceDate)
         XCTAssertEqual(viewModel.selectedPieIndex, 2)
+    }
+
+    /// Verifies that the year of the reference date is exposed for the chart titles.
+    func test_load_setsYearLabel() async throws {
+        try await viewModel.load(referenceDate: referenceDate)
+        XCTAssertEqual(viewModel.yearLabel, "2026")
     }
 
     // MARK: Navigation limits

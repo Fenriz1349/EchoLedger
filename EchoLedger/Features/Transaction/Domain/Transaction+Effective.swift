@@ -21,4 +21,13 @@ extension Transaction {
         let calendar = Calendar.current
         return calendar.startOfDay(for: date) <= calendar.startOfDay(for: reference)
     }
+
+    /// Whether the transaction is effective and dated in the same year as the reference date.
+    /// Scopes charts and lists, never balances.
+    /// - Parameter reference: The date giving the year. Defaults to now.
+    /// - Returns: `true` if the day has arrived and belongs to the reference year.
+    func isEffectiveInYear(asOf reference: Date = Date()) -> Bool {
+        isEffective(asOf: reference)
+            && Calendar.current.isDate(date, equalTo: reference, toGranularity: .year)
+    }
 }

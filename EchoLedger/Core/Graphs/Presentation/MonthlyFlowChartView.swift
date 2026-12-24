@@ -8,7 +8,7 @@
 import SwiftUI
 import Charts
 
-/// Grouped bar chart of the current year: two bars per month (income vs expense).
+/// Grouped bar chart of one year: two bars per month (income vs expense).
 /// `data` holds the 12 months of the year (see `ChartDataCalculator.monthlyFlows`);
 /// months without data render no bar.
 struct MonthlyFlowChartView: View {
@@ -16,6 +16,11 @@ struct MonthlyFlowChartView: View {
     let data: [MonthlyFlow]
 
     @State private var animator = StaggeredRevealAnimator()
+
+    /// Year of the charted months, or an empty string without data.
+    private var yearLabel: String {
+        data.first.map { String(Calendar.current.component(.year, from: $0.month)) } ?? ""
+    }
 
     private let revealDelay = 0.1
     private let revealAnimation = Animation.easeOut(duration: 0.8)
@@ -26,7 +31,7 @@ struct MonthlyFlowChartView: View {
         let visibleItems = animator.visibleCount
 
         VStack(alignment: .leading, spacing: 8) {
-            Text("Revenus & dépenses par mois")
+            Text("Revenus & dépenses \(yearLabel)")
                 .font(.headline)
 
             Chart(Array(data.enumerated()), id: \.element.id) { index, flow in
