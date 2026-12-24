@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0](https://github.com/Fenriz1349/EchoLedger/compare/EchoLedger-v1.2.7...EchoLedger-v1.3.0) (2026-12-24)
+
+
+### Fonctionnalités
+
+* scope charts and transaction lists to the current year ([73eec15](https://github.com/Fenriz1349/EchoLedger/commit/73eec159512570994793be5f2bb4fa720b532d2f))
+
 ## [1.2.7](https://github.com/Fenriz1349/EchoLedger/compare/EchoLedger-v1.2.6...EchoLedger-v1.2.7) (2026-12-23)
 
 
