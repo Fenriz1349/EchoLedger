@@ -123,4 +123,17 @@ final class GetChartDataTests: XCTestCase {
         let bundle = try await useCase.execute(scope: .global)
         XCTAssertEqual(bundle.totalBalance, 130)
     }
+
+    /// Verifies that a previous year counts in the balance but not in the charts.
+    func test_execute_previousYear_countsInBalanceOnly() async throws {
+        let inst = UUID(), acc = UUID()
+        try await seedInstitution(id: inst)
+        try await seedAccount(id: acc, institutionId: inst)
+        let lastYear = Calendar.current.date(byAdding: .year, value: -1, to: Date())!
+        try await seedTransaction(amount: 100, isExpense: false, accountId: acc, date: lastYear)
+        let bundle = try await useCase.execute(scope: .global)
+        XCTAssertEqual(bundle.totalBalance, 100)
+        XCTAssertTrue(bundle.incomeTotals.isEmpty)
+        XCTAssertTrue(bundle.monthlyPieData.isEmpty)
+    }
 }

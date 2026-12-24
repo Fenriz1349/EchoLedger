@@ -93,7 +93,7 @@ final class AccountDetailViewModel {
             }
 
             recentItems = TransactionListItem.group(
-                allTransactions.filter { $0.isEffective() && $0.category.isListed }
+                allTransactions.filter { $0.isEffectiveInYear() && $0.category.isListed }
             )
                 .filter { item in
                     switch item {
