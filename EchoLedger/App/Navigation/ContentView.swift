@@ -41,7 +41,8 @@ struct ContentView: View {
                     .tabItem { Label("", systemImage: "person.circle").accessibilityIdentifier("tab.profile") }
                     .tag(AppTab.profile)
             } else {
-                UserProfileView(viewModel: coordinator.userProfileViewModel)
+                UserProfileView(viewModel: coordinator.userProfileViewModel,
+                                yearlyReportViewModel: coordinator.yearlyReportViewModel)
                     .tabItem { Label("", systemImage: "person.circle").accessibilityIdentifier("tab.profile") }
                     .tag(AppTab.profile)
             }

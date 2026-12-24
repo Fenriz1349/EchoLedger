@@ -12,9 +12,6 @@ struct DashboardView: View {
 
     let coordinator: AppCoordinator
 
-    /// Year shown in the yearly chart titles.
-    private var yearLabel: String { coordinator.dashboardViewModel.graphsViewModel.yearLabel }
-
     var body: some View {
         NavigationStack {
             Group {
@@ -34,53 +31,7 @@ struct DashboardView: View {
                     }
                     .listRowBackground(Color.echoCard)
 
-                    // MARK: Monthly income / expense
-                    if coordinator.dashboardViewModel.graphsViewModel.monthlyFlows.contains(where: { $0.hasData }) {
-                        Section {
-                            MonthlyFlowChartView(
-                                data: coordinator.dashboardViewModel.graphsViewModel.monthlyFlows
-                            )
-                        }
-                        .listRowBackground(Color.echoCard)
-                    }
-
-                    // MARK: Monthly pie carousel
-                    if !coordinator.dashboardViewModel.graphsViewModel.monthlyPieData.isEmpty {
-                        Section {
-                            MonthlyPieCarouselView(
-                                months: coordinator.dashboardViewModel.graphsViewModel.monthlyPieData,
-                                currentIndex: coordinator.dashboardViewModel.graphsViewModel.selectedPieIndex,
-                                onPrevious: { coordinator.dashboardViewModel.graphsViewModel.goToPreviousPie() },
-                                onNext: { coordinator.dashboardViewModel.graphsViewModel.goToNextPie() },
-                                onSwipe: { coordinator.dashboardViewModel.graphsViewModel.handlePieSwipe($0) }
-                            )
-                        }
-                        .listRowBackground(Color.echoCard)
-                    }
-
-                    // MARK: Expense chart
-                    if !coordinator.dashboardViewModel.graphsViewModel.expenseTotals.isEmpty {
-                        Section {
-                            CategoryPieChartView(
-                                title: "Dépenses \(yearLabel) par catégorie",
-                                data: coordinator.dashboardViewModel.graphsViewModel.expenseTotals
-                            )
-                            .id(coordinator.dashboardViewModel.graphsViewModel.expenseTotals.count)
-                        }
-                        .listRowBackground(Color.echoCard)
-                    }
-
-                    // MARK: Income chart
-                    if !coordinator.dashboardViewModel.graphsViewModel.incomeTotals.isEmpty {
-                        Section {
-                            CategoryPieChartView(
-                                title: "Revenus \(yearLabel) par catégorie",
-                                data: coordinator.dashboardViewModel.graphsViewModel.incomeTotals
-                            )
-                            .id(coordinator.dashboardViewModel.graphsViewModel.incomeTotals.count)
-                        }
-                        .listRowBackground(Color.echoCard)
-                    }
+                    YearlyChartsSections(graphsViewModel: coordinator.dashboardViewModel.graphsViewModel)
                 }
                 .refreshable {
                     await coordinator.dashboardViewModel.refresh()

@@ -115,6 +115,7 @@ final class DIContainer {
 
     // MARK: Use Cases — Charts
     let getChartData: GetChartData
+    let getAvailableYears: GetAvailableYears
 
     // MARK: Use Cases — Reload
     let refreshFromRemote: RefreshFromRemote
@@ -338,6 +339,7 @@ final class DIContainer {
         self.downloadImage = DownloadImage(documentSource: documentSource, networkMonitor: networkMonitor)
 
         // MARK: Use Cases — Charts
+        self.getAvailableYears = GetAvailableYears(getTransactions: getTransactions, userId: userId)
         self.getChartData = GetChartData(
             getInstitutions: getInstitutions,
             getAccounts: getAccounts,
