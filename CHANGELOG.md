@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.0](https://github.com/Fenriz1349/EchoLedger/compare/EchoLedger-v1.3.0...EchoLedger-v1.4.0) (2026-12-24)
+
+
+### Fonctionnalités
+
+* show a yearly report from the profile ([9af90c3](https://github.com/Fenriz1349/EchoLedger/commit/9af90c3ab36fa1142035975702fa08aa82c32561))
+
 ## [1.3.0](https://github.com/Fenriz1349/EchoLedger/compare/EchoLedger-v1.2.7...EchoLedger-v1.3.0) (2026-12-24)
 
 
