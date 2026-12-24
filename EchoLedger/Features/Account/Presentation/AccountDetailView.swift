@@ -82,7 +82,7 @@ struct AccountDetailView: View {
                 if !viewModel.graphsViewModel.expenseTotals.isEmpty {
                     Section {
                         CategoryPieChartView(
-                            title: "Dépenses par catégorie",
+                            title: "Dépenses \(viewModel.graphsViewModel.yearLabel) par catégorie",
                             data: viewModel.graphsViewModel.expenseTotals
                         )
                     }
@@ -92,7 +92,7 @@ struct AccountDetailView: View {
                 if !viewModel.graphsViewModel.incomeTotals.isEmpty {
                     Section {
                         CategoryPieChartView(
-                            title: "Revenus par catégorie",
+                            title: "Revenus \(viewModel.graphsViewModel.yearLabel) par catégorie",
                             data: viewModel.graphsViewModel.incomeTotals
                         )
                     }

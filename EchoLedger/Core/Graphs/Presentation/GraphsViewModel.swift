@@ -32,6 +32,8 @@ final class GraphsViewModel {
     var monthlyFlows: [MonthlyFlow] = []
     var monthlyPieData: [MonthlyPieData] = []
     var selectedPieIndex: Int = 0
+    /// Year covered by the charts, as text so that titles never format it as "2 026".
+    private(set) var yearLabel = ""
 
     var canGoPreviousPie: Bool { selectedPieIndex > 0 }
     var canGoNextPie: Bool { selectedPieIndex < monthlyPieData.count - 1 }
@@ -62,15 +64,18 @@ final class GraphsViewModel {
 
     /// Fetches and applies all chart datasets for the given scope.
     /// Throws so the caller's ViewModel can handle errors with its own toasty instance.
-    /// - Parameter scope: `.global` for the whole portfolio, `.account(id)` for one account.
-    func load(scope: ChartScope = .global) async throws {
-        let bundle = try await getChartData.execute(scope: scope)
+    /// - Parameters:
+    ///   - scope: `.global` for the whole portfolio, `.account(id)` for one account.
+    ///   - referenceDate: The day giving the charted year. Defaults to now.
+    func load(scope: ChartScope = .global, referenceDate: Date = Date()) async throws {
+        let bundle = try await getChartData.execute(scope: scope, referenceDate: referenceDate)
+        yearLabel = String(Calendar.current.component(.year, from: referenceDate))
         totalBalance = bundle.totalBalance
         expenseTotals = bundle.expenseTotals
         incomeTotals = bundle.incomeTotals
         monthlyFlows = bundle.monthlyFlows
         monthlyPieData = bundle.monthlyPieData
-        let now = Calendar.current.startOfMonth(for: Date())
+        let now = Calendar.current.startOfMonth(for: referenceDate)
         selectedPieIndex = bundle.monthlyPieData.lastIndex(where: { $0.month <= now })
             ?? max(bundle.monthlyPieData.count - 1, 0)
     }

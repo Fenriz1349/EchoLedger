@@ -12,6 +12,9 @@ struct DashboardView: View {
 
     let coordinator: AppCoordinator
 
+    /// Year shown in the yearly chart titles.
+    private var yearLabel: String { coordinator.dashboardViewModel.graphsViewModel.yearLabel }
+
     var body: some View {
         NavigationStack {
             Group {
@@ -59,7 +62,7 @@ struct DashboardView: View {
                     if !coordinator.dashboardViewModel.graphsViewModel.expenseTotals.isEmpty {
                         Section {
                             CategoryPieChartView(
-                                title: "Dépenses par catégorie",
+                                title: "Dépenses \(yearLabel) par catégorie",
                                 data: coordinator.dashboardViewModel.graphsViewModel.expenseTotals
                             )
                             .id(coordinator.dashboardViewModel.graphsViewModel.expenseTotals.count)
@@ -71,7 +74,7 @@ struct DashboardView: View {
                     if !coordinator.dashboardViewModel.graphsViewModel.incomeTotals.isEmpty {
                         Section {
                             CategoryPieChartView(
-                                title: "Revenus par catégorie",
+                                title: "Revenus \(yearLabel) par catégorie",
                                 data: coordinator.dashboardViewModel.graphsViewModel.incomeTotals
                             )
                             .id(coordinator.dashboardViewModel.graphsViewModel.incomeTotals.count)
