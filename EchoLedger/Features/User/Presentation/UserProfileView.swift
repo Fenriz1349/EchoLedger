@@ -11,6 +11,7 @@ import SwiftUI
 struct UserProfileView: View {
 
     @Bindable var viewModel: UserProfileViewModel
+    let yearlyReportViewModel: YearlyReportViewModel
 
     var body: some View {
 
@@ -29,21 +30,15 @@ struct UserProfileView: View {
                         .padding(.horizontal, 24)
                 }
                 Divider()
+                YearlyReportButton(viewModel: yearlyReportViewModel)
+                    .padding(.horizontal, 24)
                 UserProfileActionsView(viewModel: viewModel)
                     .padding(.horizontal, 24)
             }
             .navigationTitle("Mon profil")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        if viewModel.isEditing {
-                            viewModel.cancelEdit()
-                        } else {
-                            viewModel.startEditing()
-                        }
-                    } label: {
-                        Image(systemName: viewModel.isEditing ? "xmark" : "pencil")
-                    }
+                    editButton
                 }
             }
             .alert("Supprimer le profil", isPresented: $viewModel.showDeleteAlert) {
@@ -62,11 +57,25 @@ struct UserProfileView: View {
             }
         }
     }
+
+    /// Toggles between the read and edit modes of the profile.
+    private var editButton: some View {
+        Button {
+            if viewModel.isEditing {
+                viewModel.cancelEdit()
+            } else {
+                viewModel.startEditing()
+            }
+        } label: {
+            Image(systemName: viewModel.isEditing ? "xmark" : "pencil")
+        }
+    }
 }
 
 #Preview("Logged in") {
     let viewModel = PreviewHelpers.makeUserProfileViewModel()
     viewModel.user = PreviewData.user
-    return UserProfileView(viewModel: viewModel)
+    return UserProfileView(viewModel: viewModel,
+                           yearlyReportViewModel: PreviewHelpers.container.makeYearlyReportViewModel())
         .environment(PreviewHelpers.container)
 }

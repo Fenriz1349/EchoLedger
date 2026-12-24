@@ -16,6 +16,7 @@ final class AppCoordinator {
     let transactionListViewModel: TransactionListViewModel
     let accountListViewModel: AccountListViewModel
     let userProfileViewModel: UserProfileViewModel
+    let yearlyReportViewModel: YearlyReportViewModel
 
     #if !CLOUD_TARGET
     var syncManager: SyncManager { container.syncManager }
@@ -39,6 +40,7 @@ final class AppCoordinator {
         self.dashboardViewModel = container.makeDashboardViewModel()
         self.transactionListViewModel = container.makeTransactionListViewModel()
         self.accountListViewModel = container.makeAccountListViewModel()
+        self.yearlyReportViewModel = container.makeYearlyReportViewModel()
         self.userProfileViewModel = container.makeUserProfileViewModel(
             user: user,
             onSignOut: onSignOut,
