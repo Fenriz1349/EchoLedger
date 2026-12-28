@@ -182,6 +182,14 @@ App
 - [x] Full test pyramid completed — unit, integration, snapshot (see *Testing*) and end-to-end tests against real Firebase emulators
 - [x] Code-quality pass — SonarQube-driven fixes, English-only comments, doc-comment coverage audit across the whole codebase
 
+### Phase 9 — Yearly report & CSV export (v1.3.0+)
+
+- [x] Yearly scope — dashboard charts and transaction lists show the current year; balances still use the whole history
+- [x] Yearly report from the profile ("Bilans annuels") — summary (income, expense, difference, closing balance) and the same charts as the dashboard, for any year with data (`GetAvailableYears`)
+- [x] CSV export of a year — expenses and income by category and month, with totals and difference, built for French Excel (`;` separator, decimal comma, UTF-8 BOM)
+- [x] Shared through the native share sheet (`ShareLink`), with a spinner in the button while the file is prepared
+- [x] Pure `YearlyCSVBuilder` + `ExportYearlyCSV` use case, reading the same data as the charts so the file always matches the report
+
 ### Upcoming
 
 - [ ] **Finalize `SyncManager`** — tombstones for correct cross-device deletions (Classic target)
@@ -379,10 +387,19 @@ EchoLedger/
 │   │   │   └── UserStoring.swift
 │   │   └── Presentation/
 │   │       ├── UserProfileView.swift
-│   │       └── UserProfileViewModel.swift
-│   └── Dashboard/
+│   │       ├── UserProfileViewModel.swift
+│   │       ├── YearlyReportView.swift
+│   │       └── YearlyReportViewModel.swift
+│   ├── Dashboard/
+│   │   └── Presentation/
+│   │       └── DashboardView.swift
+│   └── Export/
+│       ├── Domain/
+│       │   ├── YearlyCSVBuilder.swift
+│       │   └── UseCases/ExportYearlyCSV.swift
 │       └── Presentation/
-│           └── DashboardView.swift
+│           ├── YearlyExportViewModel.swift
+│           └── YearlyExportButton.swift
 ├── PreviewContent/
 │   ├── PreviewData.swift
 │   ├── PreviewHelpers.swift (+ PreviewHelpersCloud)
