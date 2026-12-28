@@ -129,12 +129,16 @@ extension DIContainer {
         )
     }
 
-    /// Creates a YearlyReportViewModel with its own GraphsViewModel for the selected year.
+    /// Creates a YearlyReportViewModel with its own GraphsViewModel and export VM for the selected year.
     func makeYearlyReportViewModel() -> YearlyReportViewModel {
         YearlyReportViewModel(
             toasty: toasty,
             getAvailableYears: getAvailableYears,
-            graphsViewModel: makeGraphsViewModel()
+            graphsViewModel: makeGraphsViewModel(),
+            exportViewModel: YearlyExportViewModel(
+                toasty: toasty,
+                exportYearlyCSV: ExportYearlyCSV(getChartData: getChartData)
+            )
         )
     }
 

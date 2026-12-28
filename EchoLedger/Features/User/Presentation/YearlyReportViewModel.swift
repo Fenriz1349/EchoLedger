@@ -33,6 +33,7 @@ final class YearlyReportViewModel {
     private let getAvailableYears: GetAvailableYears
     private let currentDate: () -> Date
     let graphsViewModel: GraphsViewModel
+    let exportViewModel: YearlyExportViewModel
 
     // MARK: Init
 
@@ -40,14 +41,17 @@ final class YearlyReportViewModel {
     ///   - toasty: Toaster to display error messages to the user.
     ///   - getAvailableYears: UseCase listing the years with data.
     ///   - graphsViewModel: Child VM owning all chart state of the selected year.
+    ///   - exportViewModel: Child VM preparing the CSV export of the selected year.
     ///   - currentDate: Gives today's date, replaced in tests.
     init(toasty: ToastyManager,
          getAvailableYears: GetAvailableYears,
          graphsViewModel: GraphsViewModel,
+         exportViewModel: YearlyExportViewModel,
          currentDate: @escaping () -> Date = { Date() }) {
         self.toasty = toasty
         self.getAvailableYears = getAvailableYears
         self.graphsViewModel = graphsViewModel
+        self.exportViewModel = exportViewModel
         self.currentDate = currentDate
     }
 
@@ -97,9 +101,7 @@ final class YearlyReportViewModel {
     /// - Parameter year: The year being displayed.
     /// - Returns: Today, or December 31 of a past year.
     private func referenceDate(for year: Int) -> Date {
-        let today = currentDate()
-        guard year != self.year(of: today) else { return today }
-        return Calendar.current.date(from: DateComponents(year: year, month: 12, day: 31)) ?? today
+        Calendar.current.reportReferenceDate(forYear: year, today: currentDate())
     }
 
     /// - Parameter date: The date to read.

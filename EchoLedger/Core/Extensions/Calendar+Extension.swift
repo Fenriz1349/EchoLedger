@@ -27,6 +27,16 @@ extension Calendar {
         }
     }
 
+    /// The day giving the charted year. Today for the current year, so that future transactions stay hidden.
+    /// - Parameters:
+    ///   - year: The year being reported.
+    ///   - today: Today's date.
+    /// - Returns: `today`, or December 31 of a past year.
+    func reportReferenceDate(forYear year: Int, today: Date) -> Date {
+        guard year != component(.year, from: today) else { return today }
+        return date(from: DateComponents(year: year, month: 12, day: 31)) ?? today
+    }
+
     /// Full French month + year label for `date` — e.g. "Juin 2026". Used in carousel headers.
     static func monthYearLabel(for date: Date) -> String {
         let formatter = DateFormatter()
