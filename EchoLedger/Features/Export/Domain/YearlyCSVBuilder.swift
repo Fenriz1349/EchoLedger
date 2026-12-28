@@ -55,9 +55,10 @@ enum YearlyCSVBuilder {
     }
 
     /// - Parameter amount: The amount to format.
+    /// Formats without any locale, which could add a thousands separator depending on the Foundation version.
     /// - Returns: Two decimals with a comma, for example `1234,50`.
     static func format(_ amount: Double) -> String {
-        String(format: "%.2f", locale: Locale(identifier: "fr_FR"), amount)
+        String(format: "%.2f", amount).replacingOccurrences(of: ".", with: ",")
     }
 
     // MARK: Private
