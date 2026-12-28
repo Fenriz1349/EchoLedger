@@ -52,6 +52,9 @@ struct YearlyReportView: View {
             }
             .navigationTitle("Bilan annuel")
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    YearlyExportButton(viewModel: viewModel.exportViewModel, year: viewModel.selectedYear)
+                }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Fermer") { dismiss() }
                 }

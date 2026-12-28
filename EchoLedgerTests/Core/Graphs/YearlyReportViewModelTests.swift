@@ -54,6 +54,10 @@ final class YearlyReportViewModelTests: XCTestCase {
             toasty: ToastyManager(),
             getAvailableYears: GetAvailableYears(getTransactions: getTransactions, userId: userId),
             graphsViewModel: GraphsViewModel(getChartData: getChartData),
+            exportViewModel: YearlyExportViewModel(
+                toasty: ToastyManager(),
+                exportYearlyCSV: ExportYearlyCSV(getChartData: getChartData)
+            ),
             currentDate: { today }
         )
     }
