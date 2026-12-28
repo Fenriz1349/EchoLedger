@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.5.0](https://github.com/Fenriz1349/EchoLedger/compare/EchoLedger-v1.4.0...EchoLedger-v1.5.0) (2026-12-28)
+
+
+### Fonctionnalités
+
+* add ExportYearlyCSV use case and YearlyCSVBuilder with tests ([7bad0c8](https://github.com/Fenriz1349/EchoLedger/commit/7bad0c843dade25b7998b642b4665ab8013f773b))
+* add YearlyExportViewModel and YearlyExportButton ([f748104](https://github.com/Fenriz1349/EchoLedger/commit/f748104a1e783abccb0b99acbc3ba6827a680e5c))
+
+
+### Corrections
+
+* fix decimal format in export ([31e3314](https://github.com/Fenriz1349/EchoLedger/commit/31e3314f7a6f8b4a6034d72744f858b4c33626d7))
+
 ## [1.4.0](https://github.com/Fenriz1349/EchoLedger/compare/EchoLedger-v1.3.0...EchoLedger-v1.4.0) (2026-12-24)
 
 
