@@ -18,6 +18,7 @@ final class SignOutSignInUITests: XCTestCase {
 
     func test_signOutThenSignIn_dataPersists() throws {
         let app = XCUIApplication()
+        addTeardownBlock { @MainActor in app.deleteTestAccountIfSignedIn() }
         let email = app.signUpAndReachDashboard()
         app.createFullDataset()
 
@@ -31,15 +32,8 @@ final class SignOutSignInUITests: XCTestCase {
         let emailField = app.textFields["authField.email"]
         XCTAssertTrue(emailField.waitForExistence(timeout: 10),
                       "Expected the auth screen to appear after signing out.")
-        emailField.tap()
-        app.waitForKeyboard()
-        emailField.typeText(email)
-
-        let passwordField = app.secureTextFields["authField.password"]
-        passwordField.tap()
-        app.waitForKeyboard()
-        passwordField.clearIfNeeded()
-        passwordField.typeText("Test1234!")
+        app.type(email, into: emailField)
+        app.type("Test1234!", into: app.secureTextFields["authField.password"])
 
         app.dismissKeyboardIfNeeded()
         app.buttons["button.authSubmit"].tap()
@@ -52,16 +46,5 @@ final class SignOutSignInUITests: XCTestCase {
         app.tabBars.buttons["tab.accounts"].tap()
         XCTAssertTrue(app.staticTexts["Compte courant"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["Livret A"].exists)
-
-        // Cleanup: delete the test account.
-        app.tabBars.buttons["tab.profile"].tap()
-        let deleteAccountButton = app.buttons["button.deleteUserAccount"]
-        XCTAssertTrue(deleteAccountButton.waitForExistence(timeout: 5))
-        deleteAccountButton.tap()
-        app.alerts["Supprimer le profil"].buttons["Supprimer"].tap()
-
-        let signUpToggle = app.buttons["Inscription"]
-        XCTAssertTrue(signUpToggle.waitForExistence(timeout: 10),
-                      "Expected to return to the auth screen after account deletion.")
     }
 }

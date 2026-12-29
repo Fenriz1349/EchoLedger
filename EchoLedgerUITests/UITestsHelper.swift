@@ -64,66 +64,92 @@ extension XCUIElement {
 
 extension XCUIApplication {
 
-    /// Launches the app fresh and signs up a brand new user through the UI, waiting until the
-    /// dashboard tab confirms sign-up succeeded. Every UI test starts from a blank dataset
-    /// (`--uitesting` wipes any local session at launch), so most test suites need this as their
-    /// entry point before exercising their own scenario.
-    /// - Returns: The email used to sign up (randomised per call, since the emulator's Auth data
-    ///   persists across launches — a fixed email would collide with a previous run's account).
+    /// Focuses a field and types into it once the keyboard is there. A secure field is cleared first.
+    /// - Parameters:
+    ///   - text: The text to type.
+    ///   - field: The field receiving the text.
+    func type(_ text: String, into field: XCUIElement) {
+        field.tap()
+        waitForKeyboard()
+        if field.elementType == .secureTextField {
+            field.clearIfNeeded()
+        }
+        field.typeText(text)
+    }
+
+    /// Fills the permanent account form, shared by sign-up and demo conversion, then closes the keyboard.
+    /// - Parameters:
+    ///   - firstName: First name to type.
+    ///   - lastName: Last name to type.
+    /// - Returns: The randomised email used, since the emulator keeps accounts across launches.
     @discardableResult
-    func signUpAndReachDashboard(firstName: String = "Bruce", lastName: String = "Wayne") -> String {
+    func fillAccountForm(firstName: String = "Bruce", lastName: String = "Wayne") -> String {
+        let firstNameField = textFields["authField.firstName"]
+        XCTAssertTrue(firstNameField.waitForExistence(timeout: 5))
+        type(firstName, into: firstNameField)
+        type(lastName, into: textFields["authField.lastName"])
+
+        let email = "test-\(UUID().uuidString)@echoledger.fr"
+        type(email, into: textFields["authField.email"])
+
+        let password = "Test1234!"
+        let passwordField = secureTextFields["authField.password"]
+        type(password, into: passwordField)
+        XCTAssertEqual(passwordField.value as? String, String(repeating: "•", count: password.count),
+                       "Password field doesn't hold the expected text — the strong-password " +
+                       "suggestion likely pre-filled or intercepted it.")
+        type(password, into: secureTextFields["authField.confirmPassword"])
+
+        // The keyboard can still cover the submit button, and a tap there would land on it.
+        dismissKeyboardIfNeeded()
+        return email
+    }
+
+    /// Launches the app on a blank session (`--uitesting`) and signs up a new user through the UI.
+    /// - Returns: The email used to sign up.
+    @discardableResult
+    func signUpAndReachDashboard() -> String {
         launchArguments = ["--uitesting"]
         launch()
 
-        // Cold builds can take a long time to install/launch/init Firebase on simulator —
-        // generous timeout so this doesn't fail on slow machines or first runs after a rebuild.
+        // Cold builds can take a long time to install and launch on the simulator.
         let signUpToggle = buttons["Inscription"]
         XCTAssertTrue(signUpToggle.waitForExistence(timeout: 60),
                       "Expected the auth screen to appear after the loading screen.")
         signUpToggle.tap()
 
-        let firstNameField = textFields["authField.firstName"]
-        XCTAssertTrue(firstNameField.waitForExistence(timeout: 5))
-        firstNameField.tap()
-        waitForKeyboard()
-        firstNameField.typeText(firstName)
-
-        let lastNameField = textFields["authField.lastName"]
-        lastNameField.tap()
-        waitForKeyboard()
-        lastNameField.typeText(lastName)
-
-        let email = "test-\(UUID().uuidString)@echoledger.fr"
-        let emailField = textFields["authField.email"]
-        emailField.tap()
-        waitForKeyboard()
-        emailField.typeText(email)
-
-        let password = "Test1234!"
-        let passwordField = secureTextFields["authField.password"]
-        passwordField.tap()
-        waitForKeyboard()
-        passwordField.clearIfNeeded()
-        passwordField.typeText(password)
-        XCTAssertEqual(passwordField.value as? String, String(repeating: "•", count: password.count),
-                       "Password field doesn't hold the expected text — the strong-password " +
-                       "suggestion likely pre-filled or intercepted it.")
-
-        let confirmPasswordField = secureTextFields["authField.confirmPassword"]
-        confirmPasswordField.tap()
-        waitForKeyboard()
-        confirmPasswordField.clearIfNeeded()
-        confirmPasswordField.typeText(password)
-
-        // The keyboard can still cover the submit button — a tap there would land on the keyboard
-        // instead, since XCUITest taps whatever's on top at that screen location.
-        dismissKeyboardIfNeeded()
+        let email = fillAccountForm()
         buttons["button.authSubmit"].tap()
 
-        let dashboardTab = tabBars.buttons["tab.dashboard"]
-        XCTAssertTrue(dashboardTab.waitForExistence(timeout: 10),
+        XCTAssertTrue(tabBars.buttons["tab.dashboard"].waitForExistence(timeout: 10),
                       "Expected to reach the main app (dashboard tab) after sign-up.")
         return email
+    }
+
+    /// Creates an account from the accounts tab.
+    /// - Parameters:
+    ///   - name: Name of the account.
+    ///   - initialBalance: Initial balance, as typed.
+    ///   - newInstitutionName: Institution to create inline, or nil to keep the preselected one.
+    func createAccount(name: String, initialBalance: String, newInstitutionName: String? = nil) {
+        buttons["button.addAccount"].tap()
+        let nameField = textFields["accountField.name"]
+        XCTAssertTrue(nameField.waitForExistence(timeout: 5))
+
+        if let newInstitutionName {
+            buttons["button.toggleNewInstitution"].tap()
+            let institutionField = textFields["institutionField.name"]
+            XCTAssertTrue(institutionField.waitForExistence(timeout: 5))
+            type(newInstitutionName, into: institutionField)
+            dismissKeyboardIfNeeded()
+            buttons["button.institutionSubmit"].tap()
+        }
+
+        type(name, into: nameField)
+        type(initialBalance, into: textFields["accountField.initialBalance"])
+        dismissKeyboardIfNeeded()
+        buttons["button.accountSubmit"].tap()
+        XCTAssertTrue(tabBars.buttons["tab.accounts"].waitForExistence(timeout: 5))
     }
 
     /// Creates one institution, two accounts in that institution, one transaction on the first
@@ -141,58 +167,16 @@ extension XCUIApplication {
     ) {
         tabBars.buttons["tab.accounts"].tap()
 
-        // First account — no institution exists yet, so create one inline.
-        buttons["button.addAccount"].tap()
-        let accountNameField = textFields["accountField.name"]
-        XCTAssertTrue(accountNameField.waitForExistence(timeout: 5))
-
-        buttons["button.toggleNewInstitution"].tap()
-        let institutionNameField = textFields["institutionField.name"]
-        XCTAssertTrue(institutionNameField.waitForExistence(timeout: 5))
-        institutionNameField.tap()
-        waitForKeyboard()
-        institutionNameField.typeText(institutionName)
-        dismissKeyboardIfNeeded()
-        buttons["button.institutionSubmit"].tap()
-
-        accountNameField.tap()
-        waitForKeyboard()
-        accountNameField.typeText(firstAccountName)
-        let firstBalanceField = textFields["accountField.initialBalance"]
-        firstBalanceField.tap()
-        waitForKeyboard()
-        firstBalanceField.typeText(firstAccountInitialBalance)
-        dismissKeyboardIfNeeded()
-        buttons["button.accountSubmit"].tap()
-        XCTAssertTrue(tabBars.buttons["tab.accounts"].waitForExistence(timeout: 5))
-
-        // Second account — same institution, already selectable by default.
-        buttons["button.addAccount"].tap()
-        let secondAccountNameField = textFields["accountField.name"]
-        XCTAssertTrue(secondAccountNameField.waitForExistence(timeout: 5))
-        secondAccountNameField.tap()
-        waitForKeyboard()
-        secondAccountNameField.typeText(secondAccountName)
-        let secondBalanceField = textFields["accountField.initialBalance"]
-        secondBalanceField.tap()
-        waitForKeyboard()
-        secondBalanceField.typeText(secondAccountInitialBalance)
-        dismissKeyboardIfNeeded()
-        buttons["button.accountSubmit"].tap()
-        XCTAssertTrue(tabBars.buttons["tab.accounts"].waitForExistence(timeout: 5))
+        createAccount(name: firstAccountName, initialBalance: firstAccountInitialBalance,
+                      newInstitutionName: institutionName)
+        createAccount(name: secondAccountName, initialBalance: secondAccountInitialBalance)
 
         // Transaction on the first account.
         buttons["button.addTransaction"].tap()
         let splitAmountField = textFields["transactionField.splitAmount"].firstMatch
         XCTAssertTrue(splitAmountField.waitForExistence(timeout: 5))
-        splitAmountField.tap()
-        waitForKeyboard()
-        splitAmountField.typeText(transactionAmount)
-
-        let labelField = textFields["transactionField.label"]
-        labelField.tap()
-        waitForKeyboard()
-        labelField.typeText(transactionLabel)
+        type(transactionAmount, into: splitAmountField)
+        type(transactionLabel, into: textFields["transactionField.label"])
         dismissKeyboardIfNeeded()
 
         let transactionSubmitButton = buttons["button.transactionSubmit"]
@@ -207,10 +191,33 @@ extension XCUIApplication {
         buttons["button.addTransfer"].tap()
         let transferAmountField = textFields["transferField.amount"]
         XCTAssertTrue(transferAmountField.waitForExistence(timeout: 5))
-        transferAmountField.tap()
-        waitForKeyboard()
-        transferAmountField.typeText("10")
+        type("10", into: transferAmountField)
         dismissKeyboardIfNeeded()
         buttons["button.transferSubmit"].tap()
+    }
+
+    /// Deletes the signed-in test account, demo or permanent, from whatever screen the test stopped on.
+    /// Best effort, meant for teardown: does nothing when already back on the auth screen.
+    func deleteTestAccountIfSignedIn() {
+        dismissKeyboardIfNeeded()
+        let cancelButton = navigationBars.buttons["Annuler"].firstMatch
+        if cancelButton.exists && cancelButton.isHittable {
+            cancelButton.tap()
+        }
+
+        let profileTab = tabBars.buttons["tab.profile"]
+        guard profileTab.exists && profileTab.isHittable else { return }
+        profileTab.tap()
+
+        if buttons["button.stopDemo"].waitForExistence(timeout: 2) {
+            buttons["button.stopDemo"].tap()
+            alerts["Arrêter l'essai ?"].buttons["Arrêter"].tap()
+        } else if buttons["button.deleteUserAccount"].waitForExistence(timeout: 2) {
+            buttons["button.deleteUserAccount"].tap()
+            alerts["Supprimer le profil"].buttons["Supprimer"].tap()
+        } else {
+            return
+        }
+        _ = buttons["Inscription"].waitForExistence(timeout: 10)
     }
 }

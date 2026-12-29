@@ -18,6 +18,7 @@ final class UserLifecycleUITests: XCTestCase {
 
     func test_demoToRealAccount_dataPersistsThenAccountDeletes() throws {
         let app = XCUIApplication()
+        addTeardownBlock { @MainActor in app.deleteTestAccountIfSignedIn() }
         app.launchArguments = ["--uitesting"]
         app.launch()
 
@@ -40,36 +41,7 @@ final class UserLifecycleUITests: XCTestCase {
                       "Expected the anonymous profile screen (demo banner) before conversion.")
         app.buttons["button.showLinkAccountForm"].tap()
 
-        let firstNameField = app.textFields["authField.firstName"]
-        firstNameField.tap()
-        app.waitForKeyboard()
-        firstNameField.typeText("Bruce")
-
-        let lastNameField = app.textFields["authField.lastName"]
-        lastNameField.tap()
-        app.waitForKeyboard()
-        lastNameField.typeText("Wayne")
-
-        let email = "test-\(UUID().uuidString)@echoledger.fr"
-        let emailField = app.textFields["authField.email"]
-        emailField.tap()
-        app.waitForKeyboard()
-        emailField.typeText(email)
-
-        let password = "Test1234!"
-        let passwordField = app.secureTextFields["authField.password"]
-        passwordField.tap()
-        app.waitForKeyboard()
-        passwordField.clearIfNeeded()
-        passwordField.typeText(password)
-
-        let confirmPasswordField = app.secureTextFields["authField.confirmPassword"]
-        confirmPasswordField.tap()
-        app.waitForKeyboard()
-        confirmPasswordField.clearIfNeeded()
-        confirmPasswordField.typeText(password)
-
-        app.dismissKeyboardIfNeeded()
+        app.fillAccountForm()
         app.buttons["button.linkAccountSubmit"].tap()
 
         // Verify no longer in demo mode: the real profile screen replaces the anonymous one.

@@ -19,6 +19,7 @@ final class AccountDeleteModeUITests: XCTestCase {
 
     func test_deleteAccount_keepHistoryThenEverything() throws {
         let app = XCUIApplication()
+        addTeardownBlock { @MainActor in app.deleteTestAccountIfSignedIn() }
         app.signUpAndReachDashboard()
         app.createFullDataset()
 
@@ -63,16 +64,5 @@ final class AccountDeleteModeUITests: XCTestCase {
 
         XCTAssertTrue(app.tabBars.buttons["tab.accounts"].waitForExistence(timeout: 10))
         XCTAssertFalse(app.staticTexts["Compte courant"].waitForExistence(timeout: 3))
-
-        // Cleanup: delete the whole test account.
-        app.tabBars.buttons["tab.profile"].tap()
-        let deleteAccountButton = app.buttons["button.deleteUserAccount"]
-        XCTAssertTrue(deleteAccountButton.waitForExistence(timeout: 5))
-        deleteAccountButton.tap()
-        app.alerts["Supprimer le profil"].buttons["Supprimer"].tap()
-
-        let signUpToggle = app.buttons["Inscription"]
-        XCTAssertTrue(signUpToggle.waitForExistence(timeout: 10),
-                      "Expected to return to the auth screen after account deletion.")
     }
 }

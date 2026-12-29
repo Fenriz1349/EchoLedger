@@ -23,6 +23,7 @@ final class AuthUITests: XCTestCase {
     /// launch on the same simulator — signing the developer into a leftover test user.
     func test_signUp_reachesMainApp() throws {
         let app = XCUIApplication()
+        addTeardownBlock { @MainActor in app.deleteTestAccountIfSignedIn() }
         app.signUpAndReachDashboard()
 
         app.tabBars.buttons["tab.profile"].tap()
