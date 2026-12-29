@@ -423,6 +423,7 @@
 		6849E99F2FEBDECC0026A13E /* CascadeRowModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6849E99D2FEBDECC0026A13E /* CascadeRowModifier.swift */; };
 		6849E9A12FEC22450026A13E /* View+Styles.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6849E9A02FEC22450026A13E /* View+Styles.swift */; };
 		6849E9A22FEC22450026A13E /* View+Styles.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6849E9A02FEC22450026A13E /* View+Styles.swift */; };
+		684BE72C30E3B86A000E8D0D /* TransactionLocalSourceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 684BE72B30E3B86A000E8D0D /* TransactionLocalSourceTests.swift */; };
 		6850B98C30DD2DDE00A53AE3 /* GetAvailableYears.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6850B98B30DD2DDE00A53AE3 /* GetAvailableYears.swift */; };
 		6850B98D30DD2DDE00A53AE3 /* GetAvailableYears.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6850B98B30DD2DDE00A53AE3 /* GetAvailableYears.swift */; };
 		6850B98F30DD2DFF00A53AE3 /* YearlyChartsSections.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6850B98E30DD2DFF00A53AE3 /* YearlyChartsSections.swift */; };
@@ -823,6 +824,7 @@
 		68467C932FD19F4500144A84 /* DocumentError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentError.swift; sourceTree = "<group>"; };
 		6849E99D2FEBDECC0026A13E /* CascadeRowModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CascadeRowModifier.swift; sourceTree = "<group>"; };
 		6849E9A02FEC22450026A13E /* View+Styles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View+Styles.swift"; sourceTree = "<group>"; };
+		684BE72B30E3B86A000E8D0D /* TransactionLocalSourceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransactionLocalSourceTests.swift; sourceTree = "<group>"; };
 		6850B98B30DD2DDE00A53AE3 /* GetAvailableYears.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetAvailableYears.swift; sourceTree = "<group>"; };
 		6850B98E30DD2DFF00A53AE3 /* YearlyChartsSections.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YearlyChartsSections.swift; sourceTree = "<group>"; };
 		6850B99130DD2E1800A53AE3 /* YearlyReportViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YearlyReportViewModel.swift; sourceTree = "<group>"; };
@@ -1366,6 +1368,7 @@
 			isa = PBXGroup;
 			children = (
 				683133BF2F61A4AE004AA5E4 /* TransactionDouble.swift */,
+				684BE72A30E3B85F000E8D0D /* Data */,
 				683133BE2F61A1F7004AA5E4 /* UseCases */,
 			);
 			path = Transaction;
@@ -1577,6 +1580,14 @@
 				68BE53E7300E3BDE00FA5DEE /* SuccessCheckmarkView.swift */,
 			);
 			path = Animations;
+			sourceTree = "<group>";
+		};
+		684BE72A30E3B85F000E8D0D /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				684BE72B30E3B86A000E8D0D /* TransactionLocalSourceTests.swift */,
+			);
+			path = Data;
 			sourceTree = "<group>";
 		};
 		6857E3BA2F51AB4200913E12 = {
@@ -2338,6 +2349,7 @@
 				6825B6FB2FE949EE003170FC /* GetAccountsWithInstitutionTests.swift in Sources */,
 				68592135301A2EA500719DF3 /* DeletedEntityDouble.swift in Sources */,
 				6825B7162FE95521003170FC /* ChartDataCalculatorTests.swift in Sources */,
+				684BE72C30E3B86A000E8D0D /* TransactionLocalSourceTests.swift in Sources */,
 				681760C02FE546F7005873D2 /* UnarchiveInstitutionTests.swift in Sources */,
 				683133C02F61A4AE004AA5E4 /* TransactionDouble.swift in Sources */,
 				68D5D32D301A771B001FB2C3 /* RetireAccountRuleTests.swift in Sources */,
