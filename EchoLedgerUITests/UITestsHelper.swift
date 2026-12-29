@@ -1,6 +1,6 @@
 //
 //  UITestsHelper.swift
-//  EchoLedgerCloudUITests
+//  EchoLedgerUITests
 //
 //  Created by Julien Cotte on 30/07/2026.
 //
@@ -18,14 +18,22 @@ extension XCUIApplication {
         _ = keyboards.element.waitForExistence(timeout: timeout)
     }
 
-    /// Dismisses the software keyboard via its Return key, if one is showing — trying the
-    /// accessibility labels of both English and French keyboards (the simulator's keyboard
-    /// language governs this label, independently of the app's own French UI).
+    /// Closes the keyboard with the "Fermer" button of its toolbar, else with its Return key.
+    /// The toolbar stays on screen over the form when the keyboard is hidden, and would swallow taps.
+    /// `exists` is checked first: asking a missing element `isHittable` makes XCUITest retry for seconds.
     func dismissKeyboardIfNeeded() {
-        let labels = ["Return", "return", "Done", "done", "Retour", "retour", "OK", "Terminé", "terminé"]
-        for label in labels where keyboards.buttons[label].exists {
-            keyboards.buttons[label].tap()
+        let closeButton = toolbars.buttons["Fermer"]
+        if closeButton.exists && closeButton.isHittable {
+            closeButton.tap()
             return
+        }
+        let labels = ["Return", "return", "Done", "done", "Retour", "retour", "OK", "Terminé", "terminé"]
+        for label in labels {
+            let key = keyboards.buttons[label]
+            if key.exists && key.isHittable {
+                key.tap()
+                return
+            }
         }
     }
 

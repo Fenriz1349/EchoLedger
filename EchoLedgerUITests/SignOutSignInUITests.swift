@@ -1,6 +1,6 @@
 //
 //  SignOutSignInUITests.swift
-//  EchoLedgerCloudUITests
+//  EchoLedgerUITests
 //
 //  Created by Julien Cotte on 31/07/2026.
 //

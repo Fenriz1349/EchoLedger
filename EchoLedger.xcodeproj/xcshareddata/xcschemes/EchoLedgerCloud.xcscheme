@@ -57,7 +57,7 @@
             reference = "container:EchoLedgerE2E.xctestplan">
          </TestPlanReference>
          <TestPlanReference
-            reference = "container:EchoLedgerCloudUITests/EchoLedgerCloudUlTests.xctestplan">
+            reference = "container:EchoLedgerUITests/EchoLedgerUITests.xctestplan">
          </TestPlanReference>
       </TestPlans>
       <Testables>
@@ -67,8 +67,8 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "683BD8E53018D05B00CDC125"
-               BuildableName = "EchoLedgerCloudUITests.xctest"
-               BlueprintName = "EchoLedgerCloudUITests"
+               BuildableName = "EchoLedgerUITests.xctest"
+               BlueprintName = "EchoLedgerUITests"
                ReferencedContainer = "container:EchoLedger.xcodeproj">
             </BuildableReference>
          </TestableReference>

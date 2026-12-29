@@ -31,7 +31,7 @@
       "target" : {
         "containerPath" : "container:EchoLedger.xcodeproj",
         "identifier" : "683BD8E53018D05B00CDC125",
-        "name" : "EchoLedgerCloudUITests"
+        "name" : "EchoLedgerUITests"
       }
     }
   ],

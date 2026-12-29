@@ -37,7 +37,7 @@
             reference = "container:EchoLedgerE2E.xctestplan">
          </TestPlanReference>
          <TestPlanReference
-            reference = "container:EchoLedgerCloudUITests/EchoLedgerCloudUlTests.xctestplan">
+            reference = "container:EchoLedgerUITests/EchoLedgerUITests.xctestplan">
          </TestPlanReference>
       </TestPlans>
       <Testables>

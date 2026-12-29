@@ -1,6 +1,6 @@
 //
 //  AuthUITests.swift
-//  EchoLedgerCloudUITests
+//  EchoLedgerUITests
 //
 //  Created by Julien Cotte on 28/07/2026.
 //
