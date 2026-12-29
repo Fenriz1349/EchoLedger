@@ -9,7 +9,7 @@ import SwiftUI
 import CustomLabels
 import CustomTextFields
 
-/// Form body for creating or editing a transaction: splits, category, date, label, and attachment.
+/// Form body for creating or editing a transaction: splits, category, date and label.
 /// Embedded in `TransactionFormView`'s `Form` so it can share the same scroll container.
 struct TransactionFormContent: View {
 
@@ -110,8 +110,6 @@ struct TransactionFormContent: View {
                     }
                 }
         }
-
-        TransactionAttachmentSection(viewModel: viewModel)
 
         Button {
             Task { await viewModel.submit() }
