@@ -53,20 +53,7 @@ final class TransactionLocalSource {
     /// Persists a new transaction and its splits locally.
     /// - Parameter transaction: The domain Transaction to save.
     func save(_ transaction: Transaction) throws {
-        let model = TransactionModel(
-            id: transaction.id,
-            userId: transaction.userId,
-            label: transaction.label,
-            date: transaction.date,
-            totalAmount: transaction.totalAmount,
-            note: transaction.note,
-            isExpense: transaction.isExpense,
-            category: transaction.category.rawValue
-        )
-        model.splits = transaction.splits.map {
-            TransactionSplitModel(id: $0.id, accountId: $0.accountId, amount: $0.amount)
-        }
-        context.insert(model)
+        context.insert(makeModel(from: transaction))
         try context.save()
     }
 
@@ -111,21 +98,32 @@ final class TransactionLocalSource {
         if let existing = try context.fetch(descriptor).first {
             existing.update(from: transaction, context: context)
         } else {
-            let model = TransactionModel(
-                id: transaction.id,
-                userId: transaction.userId,
-                label: transaction.label,
-                date: transaction.date,
-                totalAmount: transaction.totalAmount,
-                note: transaction.note,
-                isExpense: transaction.isExpense,
-                category: transaction.category.rawValue
-            )
-            model.splits = transaction.splits.map {
-                TransactionSplitModel(id: $0.id, accountId: $0.accountId, amount: $0.amount)
-            }
-            context.insert(model)
+            context.insert(makeModel(from: transaction))
         }
         try context.save()
+    }
+
+    // MARK: Private
+
+    /// Builds a persistent model and its splits from a domain Transaction.
+    /// - Parameter transaction: The domain Transaction to map.
+    /// - Returns: A model not yet inserted in the context.
+    private func makeModel(from transaction: Transaction) -> TransactionModel {
+        let model = TransactionModel(
+            id: transaction.id,
+            userId: transaction.userId,
+            label: transaction.label,
+            date: transaction.date,
+            totalAmount: transaction.totalAmount,
+            note: transaction.note,
+            isExpense: transaction.isExpense,
+            category: transaction.category.rawValue
+        )
+        model.attachmentURL = transaction.attachmentURL
+        model.attachmentContentType = transaction.attachmentContentType
+        model.splits = transaction.splits.map {
+            TransactionSplitModel(id: $0.id, accountId: $0.accountId, amount: $0.amount)
+        }
+        return model
     }
 }
