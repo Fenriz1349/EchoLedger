@@ -7,7 +7,7 @@
 
 import XCTest
 import FirebaseAuth
-@testable import EchoLedgerCloud
+@testable import EchoLedger
 
 /// Exercises the real Firebase Auth SDK against the local emulator (127.0.0.1:9099) — no doubles,
 /// no production project. Requires `firebase emulators:start` running before these tests execute.

@@ -586,26 +586,19 @@
 			remoteGlobalIDString = 6857E3C22F51AB4200913E12;
 			remoteInfo = EchoLedger;
 		};
-		683BD8EC3018D05B00CDC125 /* PBXContainerItemProxy */ = {
+		684BE72D30E3FED1000E8D0D /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 6857E3BB2F51AB4200913E12 /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = 683820CD2FC8432000CA6761;
-			remoteInfo = EchoLedgerCloud;
+			remoteGlobalIDString = 6857E3C22F51AB4200913E12;
+			remoteInfo = EchoLedger;
 		};
-		68C2A047300D525100AA47A9 /* PBXContainerItemProxy */ = {
+		684BE72F30E3FFE0000E8D0D /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 6857E3BB2F51AB4200913E12 /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = 683820CD2FC8432000CA6761;
-			remoteInfo = EchoLedgerCloud;
-		};
-		68FC67E5300A58E600EEF747 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 6857E3BB2F51AB4200913E12 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 683820CD2FC8432000CA6761;
-			remoteInfo = EchoLedgerCloud;
+			remoteGlobalIDString = 6857E3C22F51AB4200913E12;
+			remoteInfo = EchoLedger;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -2108,7 +2101,6 @@
 			);
 			dependencies = (
 				683133B52F61A1A9004AA5E4 /* PBXTargetDependency */,
-				68FC67E6300A58E600EEF747 /* PBXTargetDependency */,
 			);
 			name = EchoLedgerTests;
 			packageProductDependencies = (
@@ -2153,7 +2145,7 @@
 			buildRules = (
 			);
 			dependencies = (
-				683BD8ED3018D05B00CDC125 /* PBXTargetDependency */,
+				684BE73030E3FFE0000E8D0D /* PBXTargetDependency */,
 			);
 			name = EchoLedgerCloudUITests;
 			packageProductDependencies = (
@@ -2198,7 +2190,7 @@
 			buildRules = (
 			);
 			dependencies = (
-				68C2A048300D525100AA47A9 /* PBXTargetDependency */,
+				684BE72E30E3FED1000E8D0D /* PBXTargetDependency */,
 			);
 			name = EchoLedgerE2ETests;
 			packageProductDependencies = (
@@ -2223,14 +2215,14 @@
 					};
 					683BD8E53018D05B00CDC125 = {
 						CreatedOnToolsVersion = 26.3;
-						TestTargetID = 683820CD2FC8432000CA6761;
+						TestTargetID = 6857E3C22F51AB4200913E12;
 					};
 					6857E3C22F51AB4200913E12 = {
 						CreatedOnToolsVersion = 26.2;
 					};
 					68617AB4300A8488007C5731 = {
 						CreatedOnToolsVersion = 26.3;
-						TestTargetID = 683820CD2FC8432000CA6761;
+						TestTargetID = 6857E3C22F51AB4200913E12;
 					};
 				};
 			};
@@ -2902,20 +2894,15 @@
 			target = 6857E3C22F51AB4200913E12 /* EchoLedger */;
 			targetProxy = 683133B42F61A1A9004AA5E4 /* PBXContainerItemProxy */;
 		};
-		683BD8ED3018D05B00CDC125 /* PBXTargetDependency */ = {
+		684BE72E30E3FED1000E8D0D /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 683820CD2FC8432000CA6761 /* EchoLedgerCloud */;
-			targetProxy = 683BD8EC3018D05B00CDC125 /* PBXContainerItemProxy */;
+			target = 6857E3C22F51AB4200913E12 /* EchoLedger */;
+			targetProxy = 684BE72D30E3FED1000E8D0D /* PBXContainerItemProxy */;
 		};
-		68C2A048300D525100AA47A9 /* PBXTargetDependency */ = {
+		684BE73030E3FFE0000E8D0D /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 683820CD2FC8432000CA6761 /* EchoLedgerCloud */;
-			targetProxy = 68C2A047300D525100AA47A9 /* PBXContainerItemProxy */;
-		};
-		68FC67E6300A58E600EEF747 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 683820CD2FC8432000CA6761 /* EchoLedgerCloud */;
-			targetProxy = 68FC67E5300A58E600EEF747 /* PBXContainerItemProxy */;
+			target = 6857E3C22F51AB4200913E12 /* EchoLedger */;
+			targetProxy = 684BE72F30E3FFE0000E8D0D /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -3052,7 +3039,7 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = EchoLedgerCloud;
+				TEST_TARGET_NAME = EchoLedger;
 			};
 			name = Debug;
 		};
@@ -3072,7 +3059,7 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = EchoLedgerCloud;
+				TEST_TARGET_NAME = EchoLedger;
 			};
 			name = Release;
 		};
@@ -3288,7 +3275,7 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/EchoLedgerCloud.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/EchoLedgerCloud";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/EchoLedger.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/EchoLedger";
 			};
 			name = Debug;
 		};
@@ -3309,7 +3296,7 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/EchoLedgerCloud.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/EchoLedgerCloud";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/EchoLedger.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/EchoLedger";
 			};
 			name = Release;
 		};

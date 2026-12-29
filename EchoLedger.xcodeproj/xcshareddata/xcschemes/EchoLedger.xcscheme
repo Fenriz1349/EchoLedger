@@ -33,6 +33,12 @@
             reference = "container:EchoLedger.xctestplan"
             default = "YES">
          </TestPlanReference>
+         <TestPlanReference
+            reference = "container:EchoLedgerE2E.xctestplan">
+         </TestPlanReference>
+         <TestPlanReference
+            reference = "container:EchoLedgerCloudUITests/EchoLedgerCloudUlTests.xctestplan">
+         </TestPlanReference>
       </TestPlans>
       <Testables>
          <TestableReference

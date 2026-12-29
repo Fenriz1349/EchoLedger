@@ -9,7 +9,7 @@ import XCTest
 import FirebaseAuth
 import FirebaseFirestore
 import Toasty
-@testable import EchoLedgerCloud
+@testable import EchoLedger
 
 /// Chains institution → account → transaction → update → delete against the real (emulated)
 /// Firestore — no doubles. Requires `firebase emulators:start` running before these tests execute.
