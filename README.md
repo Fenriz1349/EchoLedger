@@ -150,7 +150,7 @@ App
 
 ### Phase 5 — Documents & Charts
 
-- [x] Transaction attachments (image/PDF) via Firebase Storage
+- [x] Transaction attachments (image/PDF) via Firebase Storage (now hidden from the UI, code kept)
 - [x] User avatar — uploaded to Storage, preloaded at launch and held in the view model (no per-appearance re-fetch)
 - [x] Dashboard with total balance, per-account balances, monthly flow, and category pies
 - [x] Pure `ChartDataCalculator` + `GetChartData` use case (all chart math out of the view models)

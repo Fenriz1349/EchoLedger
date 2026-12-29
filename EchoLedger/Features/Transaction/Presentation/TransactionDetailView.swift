@@ -58,15 +58,6 @@ struct TransactionDetailView: View {
                 }
                 .listRowBackground(Color.echoCard)
             }
-
-            if currentTransaction.attachmentURL != nil {
-                Section("Justificatif") {
-                    DocumentDisplayView(document: coordinator.transactionDocument(for: currentTransaction))
-                }
-                .listRowBackground(Color.clear)
-                .listRowSeparator(.hidden)
-            }
-
         }
         .echoBackground()
         .navigationTitle(currentTransaction.label)
